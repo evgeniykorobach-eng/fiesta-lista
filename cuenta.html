@@ -173,7 +173,7 @@
       emptyCta:'Crear mi fiesta', demoLink:'Ver la cuenta con datos de ejemplo →',
       clearDemo:'Borrar datos de demostración', clearAsk:'¿Borrar los datos de ejemplo?',
       chipCancelled:'Cancelada', chipDone:'Completada',
-      starts:'Comienzo a las', hoursParty:'h de fiesta', window:'franja',
+      hoursParty:'h de fiesta',
       packBasic:'Pack BASIC', packStd:'Pack STANDARD', packPrem:'Pack PREMIUM', cakeStand:'Soporte para tarta'
     },
     ru: {
@@ -192,7 +192,7 @@
       emptyCta:'Собрать праздник', demoLink:'Посмотреть аккаунт с примером данных →',
       clearDemo:'Удалить демо-данные', clearAsk:'Удалить примеры данных?',
       chipCancelled:'Отменена', chipDone:'Завершена',
-      starts:'Начало в', hoursParty:'ч праздника', window:'время',
+      hoursParty:'ч праздника',
       packBasic:'Пакет BASIC', packStd:'Пакет STANDARD', packPrem:'Пакет PREMIUM', cakeStand:'Подставка для торта'
     }
   };
@@ -234,6 +234,13 @@
 
   const eur = n => new Intl.NumberFormat(LANG==='ru'?'ru-RU':'es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
   const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+  const partyEnd = b => {
+    const [h,m] = String(b.slot||'').split(':').map(Number);
+    if (isNaN(h)) return '';
+    const end = h + (Number(b.duration)||4) + (m||0)/60;
+    const H = Math.floor(end)%24, M = Math.round((end-Math.floor(end))*60);
+    return `${String(H).padStart(2,'0')}:${String(M).padStart(2,'0')}`;
+  };
   const itemLabel = x => x.key ? (TXT[LANG][x.key]||x.label||'') : (x.label||'');
 
   // ===== datos de demostración (abrir con ?demo=1) =====
@@ -305,7 +312,7 @@
         <div>
           <div class="bk-id">${T('reserva')} ${b.id}</div>
           <div class="bk-when">${cap(b.dateTxt)}</div>
-          <div class="bk-window">${T('starts')} ${b.slot} · ${b.duration} ${T('hoursParty')} · ${T('window')} ${b.window}</div>
+          <div class="bk-window">${b.slot?`${b.slot}–${partyEnd(b)} · ${b.duration} ${T('hoursParty')}`:''}</div>
         </div>
         ${chip(b)}
       </div>
