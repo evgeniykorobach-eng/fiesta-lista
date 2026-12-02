@@ -162,7 +162,7 @@
 
   <div class="page-head">
     <h1 data-i18n="h1">Reserva tu <em>fecha</em></h1>
-    <p data-i18n="sub">Elige el día y la hora de inicio. Nosotros llegamos 1 hora antes para montar y volvemos 1 hora después para recoger.</p>
+    <p data-i18n="sub">Elige el día y la hora de inicio de la fiesta.</p>
   </div>
 
   <div class="order-card" id="orderCard"></div>
@@ -267,7 +267,7 @@
     es: {
       miCuenta:'Mi cuenta', modif:'← Modificar mi fiesta',
       h1:'Reserva tu <em>fecha</em>',
-      sub:'Elige el día y la hora de inicio. Nosotros llegamos 1 hora antes para montar y volvemos 1 hora después para recoger.',
+      sub:'Elige el día y la hora de inicio de la fiesta.',
       ocTitle:'Tu fiesta', ocDep:'seña hoy', ocEdit:'← Cambiar algo',
       ocEmpty:'Aún no has configurado nada.', ocEmptyLink:'Crea tu fiesta primero →',
       st1:'Elige el día', st1h:'Los puntos rojos = día con pocas horas libres',
@@ -283,14 +283,13 @@
       waBtn:'Escribir por WhatsApp', cuentaLink:'Ir a mi cuenta →',
       statusT:'Estado de tu reserva — lo verás así en tu cuenta',
       timePh:'Elige la hora…',
-      segSetup:'montaje', segParty:'fiesta', segPickup:'recogida',
-      legSetup:'Montaje (1 h antes)', legParty:'La fiesta', legPickup:'Desmontaje y recogida',
+      segParty:'fiesta',
       hourWord:'h'
     },
     ru: {
       miCuenta:'Мой аккаунт', modif:'← Изменить праздник',
       h1:'Забронируй <em>дату</em>',
-      sub:'Выбери день и время начала. Мы приедем за 1 час, чтобы всё смонтировать, и вернёмся через 1 час после — забрать.',
+      sub:'Выбери день и время начала праздника.',
       ocTitle:'Твой праздник', ocDep:'предоплата сегодня', ocEdit:'← Изменить',
       ocEmpty:'Пока ничего не выбрано.', ocEmptyLink:'Сначала собери праздник →',
       st1:'Выбери день', st1h:'Красные точки = в этот день мало свободного времени',
@@ -306,8 +305,7 @@
       waBtn:'Написать в WhatsApp', cuentaLink:'В мой аккаунт →',
       statusT:'Статус твоей брони — так он будет выглядеть в аккаунте',
       timePh:'Выбери время…',
-      segSetup:'монтаж', segParty:'праздник', segPickup:'вывоз',
-      legSetup:'Монтаж (за 1 ч до)', legParty:'Праздник', legPickup:'Демонтаж и вывоз',
+      segParty:'праздник',
       hourWord:'ч'
     }
   };
@@ -469,26 +467,17 @@
     if (!pickedTime) return;
     const sH = parseInt(pickedTime.split(':')[0]), sM = parseInt(pickedTime.split(':')[1]);
     const startDec = sH + sM/60;
-    const setupStart = startDec - 1;
     const partyEnd = startDec + partyHours;
-    const pickupEnd = partyEnd + 1;
-    const total = pickupEnd - setupStart;
-    const w = p => (p/total*100)+'%';
     document.getElementById('tlBar').innerHTML = `
-      <div class="tl-seg" style="width:${w(1)};background:var(--blue)"><small>${T('segSetup')}</small>${fmt(setupStart)}–${fmt(startDec)}</div>
-      <div class="tl-seg" style="width:${w(partyHours)};background:var(--coral)"><small>${T('segParty')}</small>${fmt(startDec)}–${fmt(partyEnd)}</div>
-      <div class="tl-seg" style="width:${w(1)};background:var(--lilac)"><small>${T('segPickup')}</small>${fmt(partyEnd)}–${fmt(pickupEnd)}</div>`;
+      <div class="tl-seg" style="width:100%;background:var(--coral)"><small>${T('segParty')}</small>${fmt(startDec)}–${fmt(partyEnd)}</div>`;
     document.getElementById('tlTimes').innerHTML = LANG==='ru'
-      ? `<span>Приедем в <b>${fmt(setupStart)}</b></span>
+      ? `<span>Начало: <b>${fmt(startDec)}</b></span>
          <span>Праздник: <b>${partyHours} ${T('hourWord')}</b></span>
-         <span>Вывоз до <b>${fmt(pickupEnd)}</b></span>`
-      : `<span>Llegamos a las <b>${fmt(setupStart)}</b></span>
+         <span>Конец: <b>${fmt(partyEnd)}</b></span>`
+      : `<span>Comienzo: <b>${fmt(startDec)}</b></span>
          <span>La fiesta: <b>${partyHours} ${T('hourWord')}</b></span>
-         <span>Recogida hasta las <b>${fmt(pickupEnd)}</b></span>`;
-    document.getElementById('tlLegend').innerHTML = `
-      <span><i style="background:var(--blue)"></i>${T('legSetup')}</span>
-      <span><i style="background:var(--coral)"></i>${T('legParty')}</span>
-      <span><i style="background:var(--lilac)"></i>${T('legPickup')}</span>`;
+         <span>Fin: <b>${fmt(partyEnd)}</b></span>`;
+    document.getElementById('tlLegend').innerHTML = '';
   }
 
   // ===== validación =====
