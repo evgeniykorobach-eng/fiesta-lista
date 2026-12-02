@@ -1,4 +1,4 @@
-const CACHE = 'fiestalista-v1';
+const CACHE = 'fiestalista-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -30,10 +30,26 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const sameOrigin = new URL(e.request.url).origin === location.origin;
+  const isDoc = e.request.mode === 'navigate' || e.request.destination === 'document';
+  if (isDoc) {
+    // страницы: сначала сеть — после деплоя сразу видна новая версия, кэш только как офлайн-запас
+    e.respondWith(
+      fetch(e.request).then(res => {
+        if (res.ok && sameOrigin) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
+        return res;
+      }).catch(() => caches.match(e.request))
+    );
+    return;
+  }
+  // статика (картинки, иконки, скрипты): кэш в приоритете, с фоновым обновлением
   e.respondWith(
     caches.match(e.request).then(hit => {
       const net = fetch(e.request).then(res => {
-        if (res.ok && new URL(e.request.url).origin === location.origin) {
+        if (res.ok && sameOrigin) {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(e.request, copy));
         }
