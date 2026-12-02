@@ -66,15 +66,9 @@
   .cal-day.today{border-color:rgba(46,42,38,.25)}
 
   /* slots */
-  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .slot{border:2px solid rgba(46,42,38,.12);background:#fff;border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;transition:.12s}
-  .slot:hover:not(.busy){border-color:var(--coral)}
-  .slot.selected{border-color:var(--coral);background:#FFF5F7;box-shadow:0 6px 16px rgba(255,107,138,.18)}
-  .slot.busy{opacity:.4;cursor:default}
-  .slot .t{font-weight:900;font-size:1.05rem}
-  .slot .s{font-size:.72rem;font-weight:700;color:var(--ink-soft);margin-top:3px}
-  .slot.busy .s{color:var(--coral-deep)}
-  .slot.selected .s{color:var(--coral-deep)}
+  /* time select */
+  .slot-select{width:100%;max-width:260px;border:2px solid rgba(46,42,38,.12);border-radius:14px;padding:13px 16px;font:700 .95rem 'Nunito';color:var(--ink);background:#fff;outline:none;transition:border-color .15s}
+  .slot-select:focus{border-color:var(--coral)}
 
   /* timeline */
   .tl{margin-top:8px}
@@ -129,7 +123,6 @@
 
   @media (max-width:720px){
     .form-grid{grid-template-columns:1fr}
-    .slots{grid-template-columns:1fr 1fr}
     .step-head .hint{display:none}
     .cal-title{min-width:130px;font-size:.95rem}
     .header-in{flex-wrap:wrap;gap:8px 14px;padding:12px 16px}
@@ -196,7 +189,7 @@
       <h2 data-i18n="st2">Hora de inicio</h2>
       <span class="hint" data-i18n="st2h">Hora en que empieza la fiesta</span>
     </div>
-    <div class="slots" id="slots"></div>
+    <div><select class="slot-select" id="timeSelect" onchange="pickTime(this.value)"></select></div>
   </section>
 
   <!-- 3. WINDOW -->
@@ -289,7 +282,7 @@
       okT:'¡Reserva recibida!',
       waBtn:'Escribir por WhatsApp', cuentaLink:'Ir a mi cuenta →',
       statusT:'Estado de tu reserva — lo verás así en tu cuenta',
-      free:'libre', busy:'ocupada',
+      timePh:'Elige la hora…',
       segSetup:'montaje', segParty:'fiesta', segPickup:'recogida',
       legSetup:'Montaje (1 h antes)', legParty:'La fiesta', legPickup:'Desmontaje y recogida',
       hourWord:'h'
@@ -312,7 +305,7 @@
       okT:'Бронь получена!',
       waBtn:'Написать в WhatsApp', cuentaLink:'В мой аккаунт →',
       statusT:'Статус твоей брони — так он будет выглядеть в аккаунте',
-      free:'свободно', busy:'занято',
+      timePh:'Выбери время…',
       segSetup:'монтаж', segParty:'праздник', segPickup:'вывоз',
       legSetup:'Монтаж (за 1 ч до)', legParty:'Праздник', legPickup:'Демонтаж и вывоз',
       hourWord:'ч'
@@ -391,11 +384,24 @@
   // ===== calendario =====
   const today = new Date(); today.setHours(0,0,0,0);
   let viewY = today.getFullYear(), viewM = today.getMonth();
-  let pickedDate=null, pickedSlot=null;
+  let pickedDate=null, pickedTime=null;
+
+  // cualquier hora de inicio entre 9:00 y 18:00 (cada 30 min)
+  const TIME_SLOTS = [];
+  for(let h=9;h<=18;h++){ TIME_SLOTS.push(String(h).padStart(2,'0')+':00'); if(h<18) TIME_SLOTS.push(String(h).padStart(2,'0')+':30'); }
+
+  // preselección desde el constructor (fl_order)
+  if (order){
+    if (order.time && TIME_SLOTS.includes(order.time)) pickedTime = order.time;
+    if (order.date){
+      const [oy,om,od] = String(order.date).split('-').map(Number);
+      const d0 = new Date(oy, (om||1)-1, od||1);
+      if (!isNaN(d0) && d0 >= today){ pickedDate = d0; viewY = d0.getFullYear(); viewM = d0.getMonth(); }
+    }
+  }
 
   // Demo: ocupación determinista para simular reservas existentes
   function isBusyDay(y,m,d){ return ((d*7 + m*13 + y) % 9)===0; }
-  function isBusySlot(y,m,d,slotIdx){ return ((d*11 + m*7 + slotIdx*5 + y) % 4)===0; }
 
   function renderCal(){
     document.getElementById('calTitle').textContent = `${MESES[LANG][viewM]} ${viewY}`;
@@ -424,38 +430,44 @@
     renderCal();
   };
   window.pickDay = (y,m,d)=>{
-    pickedDate = new Date(y,m,d); pickedSlot=null;
-    renderCal(); renderSlots();
+    pickedDate = new Date(y,m,d);
+    renderCal();
     document.getElementById('stepTime').classList.remove('off');
-    document.getElementById('stepWindow').classList.add('off');
-    document.getElementById('stepContact').classList.add('off');
-    document.getElementById('btnConfirm').disabled = true;
+    if (pickedTime){
+      renderWindow();
+      document.getElementById('stepWindow').classList.remove('off');
+      document.getElementById('stepContact').classList.remove('off');
+    } else {
+      document.getElementById('stepWindow').classList.add('off');
+      document.getElementById('stepContact').classList.add('off');
+    }
+    validate();
   };
 
-  // ===== slots =====
-  const SLOTS=['10:00','12:00','15:00','17:00'];
-  function renderSlots(){
-    const c=document.getElementById('slots');
-    c.innerHTML = SLOTS.map((t,i)=>{
-      const busy = isBusySlot(pickedDate.getFullYear(),pickedDate.getMonth(),pickedDate.getDate(),i);
-      return `<div class="slot ${busy?'busy':''} ${pickedSlot===i?'selected':''}" ${busy?'':`onclick="pickSlot(${i})"`}>
-        <div class="t">${t}</div>
-        <div class="s">${busy?T('busy'):T('free')}</div>
-      </div>`;
-    }).join('');
+  // ===== hora de inicio =====
+  function renderTimeSelect(){
+    const c=document.getElementById('timeSelect');
+    c.innerHTML = `<option value="">${T('timePh')}</option>`
+      + TIME_SLOTS.map(t=>`<option value="${t}" ${pickedTime===t?'selected':''}>${t}</option>`).join('');
   }
-  window.pickSlot = i=>{
-    pickedSlot=i;
-    renderSlots(); renderWindow();
-    document.getElementById('stepWindow').classList.remove('off');
-    document.getElementById('stepContact').classList.remove('off');
+  window.pickTime = v=>{
+    pickedTime = v || null;
+    if (pickedTime){
+      renderWindow();
+      document.getElementById('stepWindow').classList.remove('off');
+      document.getElementById('stepContact').classList.remove('off');
+    } else {
+      document.getElementById('stepWindow').classList.add('off');
+      document.getElementById('stepContact').classList.add('off');
+    }
     validate();
   };
 
   // ===== franja horaria =====
   function fmt(h){ const H=Math.floor(h), M=Math.round((h-H)*60); return `${String(H).padStart(2,'0')}:${String(M).padStart(2,'0')}`; }
   function renderWindow(){
-    const sH = parseInt(SLOTS[pickedSlot].split(':')[0]), sM = parseInt(SLOTS[pickedSlot].split(':')[1]);
+    if (!pickedTime) return;
+    const sH = parseInt(pickedTime.split(':')[0]), sM = parseInt(pickedTime.split(':')[1]);
     const startDec = sH + sM/60;
     const setupStart = startDec - 1;
     const partyEnd = startDec + partyHours;
@@ -488,7 +500,7 @@
     const okP = phone.length>=9;
     const okE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
     toggleErr('fName','mName',okN); toggleErr('fPhone','mPhone',okP); toggleErr('fEmail','mEmail',okE);
-    const ready = okN && okP && okE && pickedDate!==null && pickedSlot!==null;
+    const ready = okN && okP && okE && pickedDate!==null && !!pickedTime;
     document.getElementById('btnConfirm').disabled = !ready;
     return ready;
   };
@@ -511,21 +523,21 @@
       dt = pickedDate.toLocaleDateString(dateLocale(),{weekday:'long',day:'numeric',month:'long'});
     }
     document.getElementById('successText').innerHTML = LANG==='ru'
-      ? `Бронь на <b>${dt}</b> в <b>${SLOTS[pickedSlot]}</b>. Напишем в WhatsApp через несколько минут, чтобы подтвердить наличие. Дата пока зарезервирована за тобой.`
-      : `Reserva para el <b>${dt}</b> a las <b>${SLOTS[pickedSlot]}</b>. Te escribimos por WhatsApp en unos minutos para confirmarte disponibilidad. Tu fecha queda apartada mientras tanto.`;
+      ? `Бронь на <b>${dt}</b> в <b>${pickedTime}</b>. Напишем в WhatsApp через несколько минут, чтобы подтвердить наличие. Дата пока зарезервирована за тобой.`
+      : `Reserva para el <b>${dt}</b> a las <b>${pickedTime}</b>. Te escribimos por WhatsApp en unos minutos para confirmarte disponibilidad. Tu fecha queda apartada mientras tanto.`;
     document.getElementById('statusLine').innerHTML = STATUS[LANG].map((st,i)=>`
       <div class="st-item ${i===0?'now':''}">
         <span class="st-dot"></span>
         <span><span class="st-name">${st.n}</span><br><span class="st-sub">${st.s}</span></span>
       </div>`).join('');
     // guardar la reserva para "Mi cuenta" (prototipo: localStorage)
-    const sH2 = parseInt(SLOTS[pickedSlot].split(':')[0]), sM2 = parseInt(SLOTS[pickedSlot].split(':')[1]);
+    const sH2 = parseInt(pickedTime.split(':')[0]), sM2 = parseInt(pickedTime.split(':')[1]);
     const startDec2 = sH2 + sM2/60;
     const booking = {
       id: num, created: new Date().toISOString(),
       dateISO: `${pickedDate.getFullYear()}-${String(pickedDate.getMonth()+1).padStart(2,'0')}-${String(pickedDate.getDate()).padStart(2,'0')}`,
       dateTxt: pickedDate.toLocaleDateString(dateLocale(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
-      slot: SLOTS[pickedSlot], duration: partyHours,
+      slot: pickedTime, duration: partyHours,
       window: `${fmt(startDec2-1)} – ${fmt(startDec2+partyHours+1)}`,
       items: order ? order.items : [],
       total: order ? order.total : 0,
@@ -558,7 +570,16 @@
     document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ const k=el.dataset.i18nPh; if(TXT[l][k]!==undefined) el.placeholder=TXT[l][k]; });
     renderOrderCard();
     renderCal();
-    if(pickedDate){ renderSlots(); if(pickedSlot!==null) renderWindow(); }
+    renderTimeSelect();
+    if (pickedDate){
+      document.getElementById('stepTime').classList.remove('off');
+      if (pickedTime){
+        renderWindow();
+        document.getElementById('stepWindow').classList.remove('off');
+        document.getElementById('stepContact').classList.remove('off');
+      }
+      validate();
+    }
   }
   document.querySelectorAll('.lang-switch button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
   applyLang(LANG);
