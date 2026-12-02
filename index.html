@@ -94,14 +94,6 @@
     padding:64px 24px 80px;
     display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
   }
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    background:#fff;border:1px solid rgba(46,42,38,.08);
-    padding:8px 16px;border-radius:999px;
-    font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-deep);
-    box-shadow:0 4px 14px rgba(46,42,38,.05);
-  }
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--coral)}
   h1{
     font-size:clamp(2.6rem,5.4vw,4.4rem);
     font-weight:900;line-height:1.04;letter-spacing:-.02em;
@@ -164,7 +156,7 @@
     transition:transform .2s, box-shadow .2s;
   }
   .pack:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(46,42,38,.1)}
-  .pack.featured{background:var(--ink);color:var(--cream);border-color:transparent;transform:scale(1.03)}
+  .pack.featured{background:linear-gradient(165deg,#FFF6EA,#FFE9F0);color:var(--ink);border:2px solid var(--coral);transform:scale(1.03)}
   .pack.featured:hover{transform:scale(1.03) translateY(-6px)}
   .pack-badge{
     position:absolute;top:-14px;left:50%;transform:translateX(-50%);
@@ -174,22 +166,22 @@
   }
   .pack-name{font-family:'Fraunces',serif;font-weight:900;font-size:1.5rem;letter-spacing:.01em}
   .pack-tag{font-size:.9rem;color:var(--ink-soft);margin-top:6px}
-  .pack.featured .pack-tag{color:rgba(255,247,238,.6)}
+  .pack.featured .pack-tag{color:var(--ink-soft)}
   .pack-price{margin:20px 0 4px;display:flex;align-items:baseline;gap:6px}
   .pack-price .amount{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900}
   .pack-price .per{color:var(--ink-soft);font-size:.9rem}
-  .pack.featured .pack-price .per{color:rgba(255,247,238,.6)}
+  .pack.featured .pack-price .per{color:var(--ink-soft)}
   .pack-note{font-size:.78rem;color:var(--ink-soft);margin-bottom:18px}
-  .pack.featured .pack-note{color:rgba(255,247,238,.55)}
+  .pack.featured .pack-note{color:var(--ink-soft)}
   .pack ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px;flex:1}
   .pack li{display:flex;gap:10px;font-size:.93rem;line-height:1.45;color:var(--ink-soft)}
-  .pack.featured li{color:rgba(255,247,238,.8)}
+  .pack.featured li{color:var(--ink-soft)}
   .pack li .tick{width:18px;height:18px;flex:none;margin-top:2px}
   .pack li.plus{font-weight:800;color:var(--ink)}
-  .pack.featured li.plus{color:#fff}
+  .pack.featured li.plus{color:var(--ink)}
   .pack .btn-primary,.pack .btn-secondary{width:100%;text-align:center;padding:14px 20px;font-size:.95rem}
   .pack .btn-secondary{background:transparent}
-  .pack.featured .btn-secondary{color:var(--cream);border-color:rgba(255,247,238,.25)}
+  .pack.featured .btn-secondary{color:var(--ink);border-color:rgba(46,42,38,.18)}
 
   /* ---------- constructor teaser ---------- */
   .builder-teaser{max-width:1200px;margin:24px auto 90px;padding:0 24px}
@@ -231,8 +223,12 @@
     .pack.featured{transform:none}
     .pack.featured:hover{transform:translateY(-6px)}
     .builder-card{grid-template-columns:1fr;padding:36px 26px}
-    .header-in{flex-wrap:wrap;gap:8px 14px;padding:12px 16px}
-    .header-actions{margin-left:auto}
+    .header-in{flex-wrap:wrap;gap:8px 10px;padding:12px 14px}
+    .logo{font-size:1.15rem}
+    .logo .balloon{width:24px;height:31px}
+    .header-actions{margin-left:auto;gap:8px}
+    .lang-current{padding:8px 11px}
+    .btn-wa{font-size:0;gap:0;padding:11px}
   }
 </style>
 <meta name="theme-color" content="#FF6B8A">
@@ -278,7 +274,7 @@
           <button data-lang="ru">Русский</button>
         </div>
       </div>
-      <a class="btn-wa" href="#">
+      <a class="btn-wa" href="#" aria-label="WhatsApp">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4.2c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.1Z"/></svg>
         WhatsApp
       </a>
@@ -291,7 +287,6 @@
 
 <section class="hero">
   <div>
-    <span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Cumpleaños al aire libre en Barcelona</span></span>
     <h1 data-i18n-html="h1">Tu fiesta, <span class="accent">lista</span><br>para celebrar</h1>
     <p class="hero-sub" data-i18n="sub">Mesa, decoración, globos y juegos: lo montamos en el parque o jardín que elijas y lo recogemos al terminar. Tú solo tienes que disfrutar.</p>
     <div class="hero-ctas">
@@ -552,7 +547,6 @@
   const I18N = {
     es: {
       nav_home:"Inicio", nav_packs:"Packs", nav_builder:"Crea tu fiesta", nav_gallery:"Galería", nav_about:"Nosotros", nav_account:"Mi cuenta",
-      eyebrow:"Cumpleaños al aire libre en Barcelona",
       h1:'Tu fiesta, <span class="accent">lista</span><br>para celebrar',
       sub:"Mesa, decoración, globos y juegos: lo montamos en el parque o jardín que elijas y lo recogemos al terminar. Tú solo tienes que disfrutar.",
       cta_packs:"Ver packs", cta_builder:"Crear mi fiesta",
@@ -572,7 +566,6 @@
     },
     ca: {
       nav_home:"Inici", nav_packs:"Packs", nav_builder:"Crea la teva festa", nav_gallery:"Galeria", nav_about:"Nosaltres", nav_account:"El meu compte",
-      eyebrow:"Aniversaris a l'aire lliure a Barcelona",
       h1:'La teva festa, <span class="accent">llista</span><br>per celebrar',
       sub:"Taula, decoració, globus i jocs: ho muntem al parc o jardí que triïs i ho recollim quan acaba. Tu només has de gaudir.",
       cta_packs:"Veure packs", cta_builder:"Crear la meva festa",
@@ -592,7 +585,6 @@
     },
     en: {
       nav_home:"Home", nav_packs:"Packages", nav_builder:"Build your party", nav_gallery:"Gallery", nav_about:"About us", nav_account:"My account",
-      eyebrow:"Outdoor kids' birthdays in Barcelona",
       h1:'Your party, <span class="accent">ready</span><br>to celebrate',
       sub:"Table, decor, balloons and games: we set everything up at the park or garden of your choice and pick it up when it's over. You just enjoy.",
       cta_packs:"See packages", cta_builder:"Build my party",
@@ -612,7 +604,6 @@
     },
     ru: {
       nav_home:"Главная", nav_packs:"Пакеты", nav_builder:"Собери свой праздник", nav_gallery:"Галерея", nav_about:"О нас", nav_account:"Мой аккаунт",
-      eyebrow:"Детские праздники на открытом воздухе в Барселоне",
       h1:'Ваш праздник <span class="accent">готов</span><br>к торжеству',
       sub:"Стол, декор, шары и игры: мы всё установим в выбранном вами парке или саду и заберём, когда праздник закончится. Вам останется только веселиться.",
       cta_packs:"Смотреть пакеты", cta_builder:"Собрать свой праздник",
