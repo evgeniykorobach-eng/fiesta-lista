@@ -57,6 +57,8 @@
 
   .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
   .row-label{font-weight:800;font-size:.92rem;min-width:120px}
+  .pair{display:flex;align-items:center;gap:12px}
+  .pair .row-label{min-width:0}
   .pills{display:flex;gap:8px;flex-wrap:wrap}
   .pill{border:2px solid rgba(46,42,38,.12);background:#fff;border-radius:999px;padding:10px 20px;font:800 .92rem 'Nunito';color:var(--ink-soft);cursor:pointer;transition:.15s}
   .pill.selected{border-color:var(--coral);color:var(--coral-deep);background:#FFF5F7}
@@ -223,14 +225,18 @@
       </div>
       <div class="opt-grid" id="tableModels"></div>
       <div class="row">
-        <span class="row-label" data-i18n="qty">Cantidad</span>
-        <div class="stepper">
-          <button type="button" onclick="bump('tables',-1)">−</button>
-          <span class="val" id="v-tables">1<small>mesa</small></span>
-          <button type="button" onclick="bump('tables',1)">+</button>
+        <div class="pair">
+          <span class="row-label" data-i18n="qty">Cantidad</span>
+          <div class="stepper">
+            <button type="button" onclick="bump('tables',-1)">−</button>
+            <span class="val" id="v-tables">1<small>mesa</small></span>
+            <button type="button" onclick="bump('tables',1)">+</button>
+          </div>
         </div>
-        <span class="row-label" style="margin-left:14px" data-i18n="dur">Duración</span>
-        <div class="pills" id="durPills"></div>
+        <div class="pair">
+          <span class="row-label" data-i18n="dur">Duración</span>
+          <div class="pills" id="durPills"></div>
+        </div>
       </div>
       <div class="sub-label" data-i18n="clothL">Mantel</div>
       <select class="select-input" id="clothSelect" onchange="selectCloth(this.value)"></select>
@@ -244,40 +250,50 @@
         <span class="hint" data-i18n="s4h">Calculamos lo necesario por invitado</span>
       </div>
       <div class="row" style="margin-top:0">
-        <span class="row-label" data-i18n="kidsL">Niños</span>
-        <div class="stepper">
-          <button type="button" onclick="bump('kids',-1)">−</button>
-          <span class="val" id="v-kids">8</span>
-          <button type="button" onclick="bump('kids',1)">+</button>
+        <div class="pair">
+          <span class="row-label" data-i18n="kidsL">Niños</span>
+          <div class="stepper">
+            <button type="button" onclick="bump('kids',-1)">−</button>
+            <span class="val" id="v-kids">8</span>
+            <button type="button" onclick="bump('kids',1)">+</button>
+          </div>
         </div>
-        <span class="row-label" data-i18n="adultsL">Adultos</span>
-        <div class="stepper">
-          <button type="button" onclick="bump('adults',-1)">−</button>
-          <span class="val" id="v-adults">4</span>
-          <button type="button" onclick="bump('adults',1)">+</button>
+        <div class="pair">
+          <span class="row-label" data-i18n="adultsL">Adultos</span>
+          <div class="stepper">
+            <button type="button" onclick="bump('adults',-1)">−</button>
+            <span class="val" id="v-adults">4</span>
+            <button type="button" onclick="bump('adults',1)">+</button>
+          </div>
         </div>
       </div>
       <div class="calc-note" id="dishNote"></div>
       <div class="row">
-        <span class="row-label" data-i18n="tarta">Soporte para la tarta (máx. 3)</span>
-        <div class="stepper">
-          <button type="button" onclick="bump('cakeStand',-1)">−</button>
-          <span class="val" id="v-cakeStand">0</span>
-          <button type="button" onclick="bump('cakeStand',1)">+</button>
+        <div class="pair">
+          <span class="row-label" data-i18n="tarta">Soporte para la tarta (máx. 3)</span>
+          <div class="stepper">
+            <button type="button" onclick="bump('cakeStand',-1)">−</button>
+            <span class="val" id="v-cakeStand">0</span>
+            <button type="button" onclick="bump('cakeStand',1)">+</button>
+          </div>
         </div>
       </div>
       <div class="row">
-        <span class="row-label" data-i18n="bigp">Platos grandes (máx. 5)</span>
-        <div class="stepper">
-          <button type="button" onclick="bump('bigPlates',-1)">−</button>
-          <span class="val" id="v-bigPlates">0</span>
-          <button type="button" onclick="bump('bigPlates',1)">+</button>
+        <div class="pair">
+          <span class="row-label" data-i18n="bigp">Platos grandes (máx. 5)</span>
+          <div class="stepper">
+            <button type="button" onclick="bump('bigPlates',-1)">−</button>
+            <span class="val" id="v-bigPlates">0</span>
+            <button type="button" onclick="bump('bigPlates',1)">+</button>
+          </div>
         </div>
-        <span class="row-label" data-i18n="snackp">Platos de aperitivo (máx. 5)</span>
-        <div class="stepper">
-          <button type="button" onclick="bump('snackPlates',-1)">−</button>
-          <span class="val" id="v-snackPlates">0</span>
-          <button type="button" onclick="bump('snackPlates',1)">+</button>
+        <div class="pair">
+          <span class="row-label" data-i18n="snackp">Platos de aperitivo (máx. 5)</span>
+          <div class="stepper">
+            <button type="button" onclick="bump('snackPlates',-1)">−</button>
+            <span class="val" id="v-snackPlates">0</span>
+            <button type="button" onclick="bump('snackPlates',1)">+</button>
+          </div>
         </div>
       </div>
     </section>
@@ -295,11 +311,13 @@
         <span style="font-size:.85rem;color:var(--ink-soft);font-weight:700" data-i18n="numballs">El número de la edad, gigante · 12 € cada uno</span>
       </div>
       <div class="row">
+        <div class="pair">
         <span class="row-label" data-i18n="b30">Globos 30 cm</span>
         <div class="stepper">
           <button type="button" onclick="bump('balloons30',-1)">−</button>
           <span class="val" id="v-balloons30">0</span>
           <button type="button" onclick="bump('balloons30',1)">+</button>
+        </div>
         </div>
         <span style="font-size:.85rem;color:var(--ink-soft);font-weight:700" data-i18n="b30note">se quedan contigo después de la fiesta</span>
       </div>
