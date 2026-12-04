@@ -57,8 +57,9 @@
 
   .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
   .row-label{font-weight:800;font-size:.92rem;min-width:120px}
-  .pair{display:flex;align-items:center;gap:12px}
-  .pair .row-label{min-width:0}
+  .pair{display:flex;align-items:center;gap:12px;flex:1 1 300px}
+  .pair .row-label{min-width:0;flex:1}
+  .pair .stepper,.pair .pills{margin-left:auto;flex-shrink:0}
   .pills{display:flex;gap:8px;flex-wrap:wrap}
   .pill{border:2px solid rgba(46,42,38,.12);background:#fff;border-radius:999px;padding:10px 20px;font:800 .92rem 'Nunito';color:var(--ink-soft);cursor:pointer;transition:.15s}
   .pill.selected{border-color:var(--coral);color:var(--coral-deep);background:#FFF5F7}
