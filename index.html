@@ -182,6 +182,7 @@
   .pack .btn-primary,.pack .btn-secondary{width:100%;text-align:center;padding:14px 20px;font-size:.95rem}
   .pack .btn-secondary{background:transparent}
   .pack.featured .btn-secondary{color:var(--ink);border-color:rgba(46,42,38,.18)}
+  .pack-btns{display:flex;flex-direction:column;gap:10px}
 
   /* ---------- constructor teaser ---------- */
   .builder-teaser{max-width:1200px;margin:24px auto 90px;padding:0 24px}
@@ -217,6 +218,8 @@
     nav a{padding:11px 14px;border-radius:12px}
     nav a:hover{background:var(--cream-2)}
     .hero{grid-template-columns:1fr;padding:44px 20px 60px;gap:44px}
+    .hero-ctas{flex-wrap:nowrap}
+    .hero-ctas .btn-primary{flex:1;padding:14px 16px;font-size:.92rem;text-align:center}
     .hero-art{max-width:480px;margin:0 auto;width:100%}
     .steps-in{grid-template-columns:1fr;gap:26px}
     .pack-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
@@ -291,7 +294,7 @@
     <p class="hero-sub" data-i18n="sub">Mesa, decoración, globos y juegos: lo montamos en el parque o jardín que elijas y lo recogemos al terminar. Tú solo tienes que disfrutar.</p>
     <div class="hero-ctas">
       <a href="#packs" class="btn-primary" data-i18n="cta_packs">Ver packs</a>
-      <a href="constructor.html" class="btn-secondary" data-i18n="cta_builder">Crear mi fiesta</a>
+      <a href="constructor.html" class="btn-primary" data-i18n="cta_builder">Crear mi fiesta</a>
     </div>
     <ul class="trust">
       <li>
@@ -471,46 +474,64 @@
   <div class="pack-grid">
 
     <div class="pack">
-      <div class="pack-name">BASIC</div>
+      <div class="pack-name" data-i18n="pack1_name">Mesa acogedora</div>
       <div class="pack-tag" data-i18n="basic_tag">Lo esencial, bien puesto</div>
       <div class="pack-price"><span class="amount">149&nbsp;€</span><span class="per" data-i18n="per_party">/ fiesta</span></div>
-      <div class="pack-note" data-i18n="pack_note">4 horas de fiesta · hasta 12 invitados</div>
+      <div class="pack-note" data-i18n="pack_note">4 horas de fiesta</div>
       <ul>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic1">Mesa de fiesta y mantelería</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic2">Vajilla y cubertería para todos</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic3">4 horas de celebración</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic4">Entrega, montaje y recogida</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic1">Mesa bonita y mantel de fiesta</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic2">Vajilla y cubertería con estilo para cada invitado</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic3">4 horas de diversión</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic4">Lo traemos, lo dejamos precioso y nos lo llevamos: tú solo disfruta</span></li>
       </ul>
-      <a href="#" class="btn-secondary" data-i18n="book">Reservar fecha</a>
+      <div class="pack-btns">
+        <a href="#" class="btn-primary" data-i18n="book">Reservar fecha</a>
+        <a href="galeria.html" class="btn-secondary" data-i18n="photos">Ver fotos</a>
+      </div>
     </div>
 
     <div class="pack featured">
       <span class="pack-badge" data-i18n="popular">Más popular</span>
-      <div class="pack-name">STANDARD</div>
+      <div class="pack-name" data-i18n="pack2_name">Fiesta brillante</div>
       <div class="pack-tag" data-i18n="std_tag">La fiesta completa con decoración</div>
       <div class="pack-price"><span class="amount">249&nbsp;€</span><span class="per" data-i18n="per_party">/ fiesta</span></div>
-      <div class="pack-note" data-i18n="pack_note">4 horas de fiesta · hasta 12 invitados</div>
+      <div class="pack-note" data-i18n="pack_note">4 horas de fiesta</div>
       <ul>
-        <li class="plus"><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F04E72"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Todo lo de BASIC</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6B8A"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std1">Globo de número con helio</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6B8A"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std2">10 globos de helio (se quedan contigo)</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6B8A"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std3">Arco «¡Feliz cumpleaños!» sobre la mesa</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6B8A"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic1">Mesa bonita y mantel de fiesta</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6B8A"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic2">Vajilla y cubertería con estilo para cada invitado</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6B8A"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic3">4 horas de diversión</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF6B8A"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic4">Lo traemos, lo dejamos precioso y nos lo llevamos: tú solo disfruta</span></li>
+        <li class="plus"><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F04E72"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std1">Globo de número grande con helio (¡te lo regalamos!)</span></li>
+        <li class="plus"><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F04E72"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std2">Ramo de 10 globos de helio (¡se quedan contigo!)</span></li>
+        <li class="plus"><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F04E72"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std3">Arco de fiesta «¡Feliz cumpleaños!» sobre la mesa</span></li>
       </ul>
-      <a href="#" class="btn-primary" data-i18n="book">Reservar fecha</a>
+      <div class="pack-btns">
+        <a href="#" class="btn-primary" data-i18n="book">Reservar fecha</a>
+        <a href="galeria.html" class="btn-secondary" data-i18n="photos">Ver fotos</a>
+      </div>
     </div>
 
     <div class="pack">
-      <div class="pack-name">PREMIUM</div>
+      <div class="pack-name" data-i18n="pack3_name">Fiesta de ensueño</div>
       <div class="pack-tag" data-i18n="prem_tag">Con nombre propio y juegos</div>
       <div class="pack-price"><span class="amount">399&nbsp;€</span><span class="per" data-i18n="per_party">/ fiesta</span></div>
-      <div class="pack-note" data-i18n="pack_note">4 horas de fiesta · hasta 12 invitados</div>
+      <div class="pack-note" data-i18n="pack_note">4 horas de fiesta</div>
       <ul>
-        <li class="plus"><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Todo lo de STANDARD</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="prem1">Nombre del cumpleañero en el arco</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="prem2">La decoración con nombre se queda contigo</span></li>
-        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="prem3">3 juegos a elegir de nuestro catálogo</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic1">Mesa bonita y mantel de fiesta</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic2">Vajilla y cubertería con estilo para cada invitado</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic3">4 horas de diversión</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="basic4">Lo traemos, lo dejamos precioso y nos lo llevamos: tú solo disfruta</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std1">Globo de número grande con helio (¡te lo regalamos!)</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std2">Ramo de 10 globos de helio (¡se quedan contigo!)</span></li>
+        <li><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FFD9E2"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#F04E72" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="std3">Arco de fiesta «¡Feliz cumpleaños!» sobre la mesa</span></li>
+        <li class="plus"><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F04E72"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="prem1">El nombre del cumpleañero en el arco: al final de la fiesta el nombre se regala junto con los globos</span></li>
+        <li class="plus"><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F04E72"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="prem2">Regalos personalizados de parte del cumpleañero</span></li>
+        <li class="plus"><svg class="tick" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F04E72"/><path d="M5.5 9.4 8 11.8 12.7 6.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i18n="prem3">Juegos en la fiesta: elige 3 de nuestro catálogo</span></li>
       </ul>
-      <a href="#" class="btn-secondary" data-i18n="book">Reservar fecha</a>
+      <div class="pack-btns">
+        <a href="#" class="btn-primary" data-i18n="book">Reservar fecha</a>
+        <a href="galeria.html" class="btn-secondary" data-i18n="photos">Ver fotos</a>
+      </div>
     </div>
 
   </div>
@@ -524,8 +545,10 @@
       <a href="constructor.html" class="btn-primary" data-i18n="b_cta">Crear mi fiesta</a>
     </div>
     <div class="builder-icons">
-      <span class="builder-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="18" width="36" height="6" rx="3" fill="#FF8FA8"/><path d="M10 24h28l-3 16H13Z" fill="#FF6B8A"/><rect x="20" y="8" width="8" height="10" rx="2" fill="#FFC94D"/><circle cx="24" cy="6" r="2.4" fill="#FF6B8A"/></svg></span>
       <span class="builder-icon"><svg viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="18" rx="12" ry="14" fill="#FF6B8A"/><path d="M24 32q-4 6 0 10" stroke="#F04E72" stroke-width="2.4" fill="none"/><ellipse cx="20" cy="12" rx="3" ry="4.5" fill="#fff" opacity=".4"/></svg></span>
+      <span class="builder-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="10" y="26" width="28" height="14" rx="4" fill="#FF8FA8"/><rect x="10" y="26" width="28" height="6" rx="3" fill="#F04E72"/><rect x="16" y="14" width="16" height="12" rx="3" fill="#FFF3E4"/><rect x="16" y="14" width="16" height="5" rx="2.5" fill="#FFC94D"/><rect x="22.5" y="6" width="3" height="8" rx="1.5" fill="#5B8DEF"/><ellipse cx="24" cy="5" rx="2.2" ry="2.8" fill="#FFD9A0"/></svg></span>
+      <span class="builder-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="18" width="36" height="6" rx="3" fill="#FF8FA8"/><path d="M10 24h28l-3 16H13Z" fill="#FF6B8A"/><rect x="20" y="8" width="8" height="10" rx="2" fill="#FFC94D"/><circle cx="24" cy="6" r="2.4" fill="#FF6B8A"/></svg></span>
+      <span class="builder-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="9" y="20" width="30" height="20" rx="4" fill="#B983FF"/><rect x="9" y="13" width="30" height="8" rx="3" fill="#9D6BE8"/><rect x="22" y="13" width="4" height="27" fill="#fff" opacity=".75"/><path d="M24 13c-5-.5-8-3.5-6.5-6C19 5 22 6.5 24 10c2-3.5 5-5 6.5-3 1.5 2.5-1.5 5.5-6.5 6Z" fill="#FF6B8A"/></svg></span>
       <span class="builder-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M8 40 Q24 8 40 40" stroke="#B983FF" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="8" cy="40" r="5" fill="#5B8DEF"/><circle cx="40" cy="40" r="5" fill="#6BCB77"/><circle cx="24" cy="17" r="4.6" fill="#FFC94D"/></svg></span>
       <span class="builder-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="22" width="14" height="18" rx="3" fill="#5B8DEF"/><rect x="26" y="14" width="14" height="26" rx="3" fill="#FFC94D"/><circle cx="15" cy="28" r="2.4" fill="#fff"/><circle cx="33" cy="21" r="2.4" fill="#fff"/></svg></span>
     </div>
@@ -554,14 +577,15 @@
       s1t:"Elige fecha y pack", s1p:"Reserva online en dos minutos o escríbenos por WhatsApp. Confirmamos disponibilidad al momento.",
       s2t:"Recibes todo montado", s2p:"Llegamos al parque antes de la fiesta: mesa, decoración, globos y juegos, listos para celebrar.",
       s3t:"Nosotros recogemos", s3p:"Cuando termina la fiesta desmontamos y nos llevamos todo. Tú no mueves un dedo.",
-      packs_h2:'Packs <em>listos</em> para celebrar',
-      packs_sub:"Tres opciones pensadas para no tener que pensar en nada. ¿Quieres otra combinación? Crea tu fiesta a medida.",
+      packs_h2:'Escenarios de fiesta <em>listos</em>',
+      packs_sub:"Todo para una celebración brillante, risas de niños y recuerdos cálidos: tres formatos listos para que simplemente disfrutes junto a tu peque.",
+      pack1_name:"Mesa acogedora", pack2_name:"Fiesta brillante", pack3_name:"Fiesta de ensueño",
       basic_tag:"Lo esencial, bien puesto", std_tag:"La fiesta completa con decoración", prem_tag:"Con nombre propio y juegos",
-      per_party:"/ fiesta", pack_note:"4 horas de fiesta · hasta 12 invitados", popular:"Más popular", book:"Reservar fecha",
-      basic1:"Mesa de fiesta y mantelería", basic2:"Vajilla y cubertería para todos", basic3:"4 horas de celebración", basic4:"Entrega, montaje y recogida",
-      std1:"Globo de número con helio", std2:"10 globos de helio (se quedan contigo)", std3:"Arco «¡Feliz cumpleaños!» sobre la mesa",
-      prem1:"Nombre del cumpleañero en el arco", prem2:"La decoración con nombre se queda contigo", prem3:"3 juegos a elegir de nuestro catálogo",
-      b_h2:"¿Prefieres diseñarla tú?", b_p:"Elige mesa, vajilla, globos, arco y juegos pieza a pieza. Ves el precio al momento y reservas cuando quieras.", b_cta:"Crear mi fiesta",
+      per_party:"/ fiesta", pack_note:"4 horas de fiesta", popular:"Más popular", book:"Reservar fecha", photos:"Ver fotos",
+      basic1:"Mesa bonita y mantel de fiesta", basic2:"Vajilla y cubertería con estilo para cada invitado", basic3:"4 horas de diversión", basic4:"Lo traemos, lo dejamos precioso y nos lo llevamos: tú solo disfruta",
+      std1:"Globo de número grande con helio (¡te lo regalamos!)", std2:"Ramo de 10 globos de helio (¡se quedan contigo!)", std3:"Arco de fiesta «¡Feliz cumpleaños!» sobre la mesa",
+      prem1:"El nombre del cumpleañero en el arco: al final de la fiesta el nombre se regala junto con los globos", prem2:"Regalos personalizados de parte del cumpleañero", prem3:"Juegos en la fiesta: elige 3 de nuestro catálogo",
+      b_h2:"Crea tu día perfecto", b_p:"Elige solo lo que necesitas para tu fiesta: desde una mesa preciosa hasta los juegos.", b_cta:"Crear la fiesta soñada",
       footer:"Cumpleaños infantiles con entrega, montaje y recogida · Barcelona y alrededores"
     },
     ca: {
@@ -573,14 +597,15 @@
       s1t:"Tria data i pack", s1p:"Reserva online en dos minuts o escriu-nos per WhatsApp. Confirmem disponibilitat al moment.",
       s2t:"Rebs tot muntat", s2p:"Arribem al parc abans de la festa: taula, decoració, globus i jocs, a punt per celebrar.",
       s3t:"Nosaltres recollim", s3p:"Quan acaba la festa desmuntem i ens ho enduem. Tu no mous un dit.",
-      packs_h2:'Packs <em>llistos</em> per celebrar',
-      packs_sub:"Tres opcions pensades per no haver de pensar en res. Vols una altra combinació? Crea la teva festa a mida.",
+      packs_h2:'Escenaris de festa <em>llests</em>',
+      packs_sub:"Tot per a una celebració brillant, rialles de nens i records càlids: tres formats llestos perquè simplement gaudeixis al costat del teu petit.",
+      pack1_name:"Taula acollidora", pack2_name:"Festa brillant", pack3_name:"Festa de somni",
       basic_tag:"L'essencial, ben posat", std_tag:"La festa completa amb decoració", prem_tag:"Amb nom propi i jocs",
-      per_party:"/ festa", pack_note:"4 hores de festa · fins a 12 convidats", popular:"Més popular", book:"Reservar data",
-      basic1:"Taula de festa i parament", basic2:"Vaixella i coberts per a tothom", basic3:"4 hores de celebració", basic4:"Entrega, muntatge i recollida",
-      std1:"Globus de número amb heli", std2:"10 globus d'heli (es queden amb tu)", std3:"Arc «Per molts anys!» sobre la taula",
-      prem1:"Nom del cumpleanys a l'arc", prem2:"La decoració amb nom es queda amb tu", prem3:"3 jocs a triar del nostre catàleg",
-      b_h2:"Prefereixes dissenyar-la tu?", b_p:"Tria taula, vaixella, globus, arc i jocs peça a peça. Veus el preu al moment i reserves quan vulguis.", b_cta:"Crear la meva festa",
+      per_party:"/ festa", pack_note:"4 hores de festa", popular:"Més popular", book:"Reservar data", photos:"Veure fotos",
+      basic1:"Taula bonica i estovalles de festa", basic2:"Vaixella i coberts amb estil per a cada convidat", basic3:"4 hores de diversió", basic4:"Ho portem, ho deixem preciós i ens ho emportem: tu només gaudeix",
+      std1:"Globus de número gran amb heli (te'l regalem!)", std2:"Ram de 10 globus d'heli (es queden amb tu!)", std3:"Arc de festa «Per molts anys!» sobre la taula",
+      prem1:"El nom de l'aniversari a l'arc: al final de la festa el nom es regala juntament amb els globus", prem2:"Regals personalitzats de part de l'aniversari", prem3:"Jocs a la festa: tria'n 3 del nostre catàleg",
+      b_h2:"Crea el teu dia perfecte", b_p:"Tria només el que necessites per a la teva festa: des d'una taula bonica fins als jocs.", b_cta:"Crear la festa somiada",
       footer:"Aniversaris infantils amb entrega, muntatge i recollida · Barcelona i rodalies"
     },
     en: {
@@ -592,14 +617,15 @@
       s1t:"Pick date & package", s1p:"Book online in two minutes or message us on WhatsApp. We confirm availability right away.",
       s2t:"Everything arrives set up", s2p:"We arrive at the park before the party: table, decor, balloons and games, ready to celebrate.",
       s3t:"We pick everything up", s3p:"When the party ends we take it all down and away. You don't lift a finger.",
-      packs_h2:'Packages <em>ready</em> to celebrate',
-      packs_sub:"Three options designed so you don't have to think about anything. Want a different mix? Build your own party.",
+      packs_h2:'<em>Ready-made</em> party scenarios',
+      packs_sub:"Everything for a bright celebration, children's laughter and warm memories — three ready-made formats so you can simply relax beside your child.",
+      pack1_name:"Cozy Table", pack2_name:"Bright Party", pack3_name:"Dream Party",
       basic_tag:"The essentials, done right", std_tag:"The full party with decor", prem_tag:"With their name and games",
-      per_party:"/ party", pack_note:"4 hours of party · up to 12 guests", popular:"Most popular", book:"Book a date",
-      basic1:"Party table and table linen", basic2:"Tableware and cutlery for everyone", basic3:"4 hours of celebration", basic4:"Delivery, set-up and pick-up",
-      std1:"Helium number balloon", std2:"10 helium balloons (yours to keep)", std3:"«Happy Birthday!» arch over the table",
-      prem1:"Birthday kid's name on the arch", prem2:"The named decor is yours to keep", prem3:"3 games of your choice from our catalog",
-      b_h2:"Prefer to design it yourself?", b_p:"Choose table, tableware, balloons, arch and games piece by piece. See the price live and book whenever you're ready.", b_cta:"Build my party",
+      per_party:"/ party", pack_note:"4 hours of party", popular:"Most popular", book:"Book a date", photos:"See photos",
+      basic1:"Beautiful table and festive tablecloth", basic2:"Stylish tableware and cutlery for every guest", basic3:"4 hours of fun", basic4:"We deliver, set it up beautifully and take it all away — you just relax",
+      std1:"Big helium number balloon (yours to keep!)", std2:"Bunch of 10 helium balloons (yours to keep!)", std3:"Festive «Happy Birthday!» arch over the table",
+      prem1:"The birthday kid's name on the arch — at the end of the party the name sign is gifted along with the balloons", prem2:"Personalised gifts from the birthday kid", prem3:"Games at the party — pick any 3 from our catalog",
+      b_h2:"Create your perfect day", b_p:"Choose only what you need for your party — from a beautiful table to games.", b_cta:"Build the dream party",
       footer:"Kids' birthdays with delivery, set-up and pick-up · Barcelona and surroundings"
     },
     ru: {
@@ -611,14 +637,15 @@
       s1t:"Выберите дату и пакет", s1p:"Бронируйте онлайн за две минуты или напишите нам в WhatsApp. Наличие подтверждаем сразу.",
       s2t:"Всё привозим и собираем", s2p:"Приезжаем в парк до начала праздника: стол, декор, шары и игры — всё готово к торжеству.",
       s3t:"Мы всё забираем", s3p:"Когда праздник заканчивается, мы всё разбираем и увозим. Вам не нужно шевелить пальцем.",
-      packs_h2:'Пакеты, <em>готовые</em> к празднику',
-      packs_sub:"Три варианта, чтобы ни о чём не думать. Хотите другое сочетание? Соберите свой праздник.",
+      packs_h2:'Готовые <em>сценарии</em> праздника',
+      packs_sub:"Всё для яркого торжества, детского смеха и тёплых воспоминаний — три готовых формата, чтобы вы могли просто отдыхать рядом с ребёнком.",
+      pack1_name:"Уютный стол", pack2_name:"Яркий праздник", pack3_name:"Праздник мечты",
       basic_tag:"Самое необходимое, красиво оформленное", std_tag:"Полная вечеринка с декором", prem_tag:"С именем и играми",
-      per_party:"/ праздник", pack_note:"4 часа праздника · до 12 гостей", popular:"Самый популярный", book:"Забронировать дату",
-      basic1:"Праздничный стол и скатерть", basic2:"Посуда и приборы для всех", basic3:"4 часа праздника", basic4:"Доставка, установка и вывоз",
-      std1:"Шар-цифра с гелием", std2:"10 гелиевых шаров (остаются у вас)", std3:"Арка «С днём рождения!» над столом",
-      prem1:"Имя именинника на арке", prem2:"Декор с именем остаётся у вас", prem3:"3 игры на выбор из нашего каталога",
-      b_h2:"Хотите собрать сами?", b_p:"Выберите стол, посуду, шары, арку и игры по частям. Цена видна сразу, бронируйте, когда будете готовы.", b_cta:"Собрать свой праздник",
+      per_party:"/ праздник", pack_note:"4 часа веселья", popular:"Самый популярный", book:"Забронировать дату", photos:"Смотреть фото",
+      basic1:"Красивый стол и праздничная скатерть", basic2:"Стильная посуда и приборы для каждого гостя", basic3:"4 часа веселья", basic4:"Привезём, красиво расставим и заберём сами — вы только отдыхаете",
+      std1:"Большой шар-цифра с гелием (остаётся вам на память!)", std2:"Связка из 10 гелиевых шаров (остаются вам на память!)", std3:"Праздничная арка «С днём рождения!» над столом",
+      prem1:"Надпись с днём рождения и именем именинника на арке (в конце вечера имя дарим вам вместе с шарами)", prem2:"Индивидуальные подарки от именинника", prem3:"Игры на празднике — выберите 3 игры из нашего каталога",
+      b_h2:"Создайте свой идеальный день", b_p:"Выбирайте только то, что нужно для вашего праздника — от красивого стола до игр.", b_cta:"Собрать праздник мечты",
       footer:"Детские праздники с доставкой, установкой и вывозом · Барселона и окрестности"
     }
   };

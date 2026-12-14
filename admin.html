@@ -237,7 +237,7 @@ const TXT = {
     saveNote:'Guardar nota',
     // precios
     priT:'Precios y tarifas', priS:'Estos valores alimentan el constructor y el cálculo de la seña.',
-    priPacks:'Packs cerrados', priBasic:'Pack BASIC (€)', priStd:'Pack STANDARD (€)', priPrem:'Pack PREMIUM (€)',
+    priPacks:'Packs cerrados', priBasic:'«Mesa acogedora» (€)', priStd:'«Fiesta brillante» (€)', priPrem:'«Fiesta de ensueño» (€)',
     priCard2:'Seña y entrega',
     priDep:'Seña (%)', priDel:'Entrega Barcelona (€)', priDelOut:'Entrega fuera de BCN (€)',
     savePrices:'Guardar precios',
@@ -298,7 +298,7 @@ const TXT = {
     thName:'Имя', thContact:'Контакты', thOrders:'Заказов', thSpent:'Всего потратил', thLast:'Последний праздник', thNote:'Заметка админа',
     saveNote:'Сохранить',
     priT:'Цены и тарифы', priS:'Эти значения идут в конструктор и расчёт предоплаты.',
-    priPacks:'Готовые пакеты', priBasic:'Пакет BASIC (€)', priStd:'Пакет STANDARD (€)', priPrem:'Пакет PREMIUM (€)',
+    priPacks:'Готовые пакеты', priBasic:'«Уютный стол» (€)', priStd:'«Яркий праздник» (€)', priPrem:'«Праздник мечты» (€)',
     priCard2:'Предоплата и доставка',
     priDep:'Предоплата (%)', priDel:'Доставка по Барселоне (€)', priDelOut:'Доставка за пределами BCN (€)',
     savePrices:'Сохранить цены',
@@ -358,12 +358,12 @@ if(!localStorage.getItem('fl_admin_seed_v1')){
     items, total, deposit:Math.round(total/2), client:{name,phone,email}, statusIdx, cancelled:false
   });
   const demo = [
-    mk('FL-D001', 2,'12:00',3,'Laura García','+34 611 222 333','laura@email.com',[{label:'Pack STANDARD',qty:1}],249),
-    mk('FL-D002', 3,'10:00',2,'Marta Rovira','+34 622 333 444','marta@email.com',[{label:'Pack PREMIUM',qty:1},{label:'Mesa extra',qty:1}],439),
-    mk('FL-D003', 5,'15:00',1,'Jordi Puig','+34 633 444 555','jordi@email.com',[{label:'Pack BASIC',qty:1}],149),
-    mk('FL-D004',-1,'17:00',8,'Anna Koval','+34 644 555 666','anna@email.com',[{label:'Pack STANDARD',qty:1},{label:'Arco con nombre',qty:1}],284),
-    mk('FL-D005', 8,'12:00',0,'Núria Soler','+34 655 666 777','nuria@email.com',[{label:'Pack BASIC',qty:1},{label:'20 globos',qty:1}],189),
-    mk('FL-D006', 1,'10:00',4,'Marc Vidal','+34 666 777 888','marc@email.com',[{label:'Pack PREMIUM',qty:1}],399)
+    mk('FL-D001', 2,'12:00',3,'Laura García','+34 611 222 333','laura@email.com',[{label:'Fiesta brillante',qty:1}],249),
+    mk('FL-D002', 3,'10:00',2,'Marta Rovira','+34 622 333 444','marta@email.com',[{label:'Fiesta de ensueño',qty:1},{label:'Mesa extra',qty:1}],439),
+    mk('FL-D003', 5,'15:00',1,'Jordi Puig','+34 633 444 555','jordi@email.com',[{label:'Mesa acogedora',qty:1}],149),
+    mk('FL-D004',-1,'17:00',8,'Anna Koval','+34 644 555 666','anna@email.com',[{label:'Fiesta brillante',qty:1},{label:'Arco con nombre',qty:1}],284),
+    mk('FL-D005', 8,'12:00',0,'Núria Soler','+34 655 666 777','nuria@email.com',[{label:'Mesa acogedora',qty:1},{label:'20 globos',qty:1}],189),
+    mk('FL-D006', 1,'10:00',4,'Marc Vidal','+34 666 777 888','marc@email.com',[{label:'Fiesta de ensueño',qty:1}],399)
   ];
   bookings = demo.concat(bookings); save('fl_bookings',bookings);
 
