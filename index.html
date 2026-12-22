@@ -7,7 +7,7 @@
 <title>FiestaLista — Cumpleaños infantiles al aire libre, todo montado | Barcelona</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --cream:#FFF7EE;
@@ -100,6 +100,7 @@
     margin:22px 0 20px;
   }
   h1 .accent{color:var(--coral);font-weight:900}
+  h1 .script{font-family:'Caveat',cursive;font-weight:700;color:var(--coral-deep);font-size:1.12em;letter-spacing:0}
   .hero-sub{font-size:1.16rem;line-height:1.65;color:var(--ink-soft);max-width:46ch}
   .hero-ctas{display:flex;gap:14px;margin:30px 0 26px;flex-wrap:wrap}
   .btn-primary{
@@ -114,8 +115,12 @@
     border:2px solid rgba(46,42,38,.12);transition:border-color .15s;
   }
   .btn-secondary:hover{border-color:var(--ink)}
-  .trust{display:flex;flex-direction:column;gap:10px}
-  .trust li{list-style:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--ink-soft)}
+  .trust{
+    display:flex;flex-direction:column;gap:12px;
+    background:#fff;border:1px solid rgba(46,42,38,.06);border-radius:24px;
+    padding:22px 24px;box-shadow:0 12px 30px rgba(46,42,38,.08);
+  }
+  .trust li{list-style:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--ink)}
   .trust .check{
     width:22px;height:22px;flex:none;border-radius:50%;
     background:var(--pink-soft);display:grid;place-items:center;
@@ -133,18 +138,32 @@
 
   /* ---------- steps strip ---------- */
   .steps{background:linear-gradient(120deg,var(--pink-soft),#FFF0D9 58%,#E3F3FF)}
-  .steps-in{max-width:1200px;margin:0 auto;padding:44px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .step{display:flex;gap:16px;align-items:flex-start}
-  .step-num{
-    font-family:'Fraunces',serif;font-weight:900;
-    color:var(--coral);font-size:1.5rem;line-height:1;flex:none;
+  .steps-in{max-width:1100px;margin:0 auto;padding:64px 24px}
+  .steps-h2{text-align:center;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;letter-spacing:-.02em;margin-bottom:40px}
+  .step-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step-card{
+    background:#fff;border-radius:26px;padding:24px;display:flex;gap:18px;align-items:flex-start;
+    box-shadow:0 14px 32px rgba(46,42,38,.08);border:1px solid rgba(46,42,38,.05);
   }
-  .step h3{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
-  .step p{font-size:.92rem;color:var(--ink-soft);line-height:1.5}
+  .step-badge{
+    width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;
+    font-family:'Fraunces',serif;font-weight:900;font-size:1.25rem;color:#fff;
+  }
+  .step-badge.b1{background:var(--coral)}
+  .step-badge.b2{background:#FF9F6B}
+  .step-badge.b3{background:var(--lilac)}
+  .step-card h3{font-family:'Fraunces',serif;font-size:1.12rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+  .step-card p{font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+  .step-art{width:74px;height:74px;flex:none;margin-left:auto;align-self:center}
+  .step-art svg{width:100%;height:100%}
 
   /* ---------- packages ---------- */
   .packages{max-width:1200px;margin:0 auto;padding:88px 24px 40px}
-  .section-head{text-align:center;max-width:560px;margin:0 auto 54px}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 54px;position:relative}
+  .head-decor{position:absolute;top:-38px;width:120px;pointer-events:none}
+  .head-decor.left{left:-118px}
+  .head-decor.right{right:-118px}
+  .head-decor svg{width:100%;height:auto;display:block}
   .section-head h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-.02em}
   .section-head h2 em{color:var(--coral);font-weight:900;font-style:normal}
   .section-head p{margin-top:14px;color:var(--ink-soft);font-size:1.08rem;line-height:1.6}
@@ -207,6 +226,11 @@
   .admin-link:hover{color:var(--ink-soft)}
 
   /* ---------- responsive ---------- */
+  @media (max-width:640px){
+    .head-decor{width:52px;top:-24px}
+    .head-decor.left{left:-6px}
+    .head-decor.right{right:-6px}
+  }
   @media (max-width:960px){
     .burger{display:grid}
     nav{
@@ -217,11 +241,18 @@
     nav.open{display:flex}
     nav a{padding:11px 14px;border-radius:12px}
     nav a:hover{background:var(--cream-2)}
-    .hero{grid-template-columns:1fr;padding:44px 20px 60px;gap:44px}
-    .hero-ctas{flex-wrap:nowrap}
-    .hero-ctas .btn-primary{flex:1;padding:14px 16px;font-size:.92rem;text-align:center}
+    .hero{grid-template-columns:1fr;padding:44px 20px 60px;gap:44px;text-align:center}
+    .hero-sub{margin:0 auto}
+    .hero-ctas{justify-content:center;flex-wrap:nowrap}
+    .hero-ctas .btn-primary{flex:1;padding:14px 16px;font-size:.92rem;text-align:center;max-width:260px}
+    .trust{max-width:480px;margin:0 auto;text-align:left}
     .hero-art{max-width:480px;margin:0 auto;width:100%}
-    .steps-in{grid-template-columns:1fr;gap:26px}
+    .steps-in{padding:52px 20px}
+    .step-cards{grid-template-columns:1fr}
+    .step-art{width:60px;height:60px}
+    .head-decor{width:74px;top:-20px}
+    .head-decor.left{left:-30px}
+    .head-decor.right{right:-30px}
     .pack-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
     .pack.featured{transform:none}
     .pack.featured:hover{transform:translateY(-6px)}
@@ -290,10 +321,10 @@
 
 <section class="hero">
   <div>
-    <h1 data-i18n-html="h1">Tu fiesta, <span class="accent">lista</span><br>para celebrar</h1>
-    <p class="hero-sub" data-i18n="sub">Mesa, decoración, globos y juegos: lo montamos en el parque o jardín que elijas y lo recogemos al terminar. Tú solo tienes que disfrutar.</p>
+    <h1 data-i18n-html="h1">Tu fiesta ideal <span class="script">ya te espera</span> en el parque</h1>
+    <p class="hero-sub" data-i18n="sub">Mesa bonita, decoración, globos y juegos bajo el cielo abierto de Barcelona. Lo traemos, lo dejamos precioso y lo recogemos todo: solo tienes que venir y disfrutar del momento.</p>
     <div class="hero-ctas">
-      <a href="#packs" class="btn-primary" data-i18n="cta_packs">Ver packs</a>
+      <a href="#packs" class="btn-primary" data-i18n="cta_packs">Elegir fiesta</a>
       <a href="constructor.html" class="btn-primary" data-i18n="cta_builder">Crear mi fiesta</a>
     </div>
     <ul class="trust">
@@ -442,25 +473,31 @@
 
 <section class="steps" id="how">
   <div class="steps-in">
-    <div class="step">
-      <span class="step-num">01</span>
-      <div>
-        <h3 data-i18n="s1t">Elige fecha y pack</h3>
-        <p data-i18n="s1p">Reserva online en dos minutos o escríbenos por WhatsApp. Confirmamos disponibilidad al momento.</p>
+    <h2 class="steps-h2" data-i18n="steps_h2">Cómo funciona</h2>
+    <div class="step-cards">
+      <div class="step-card">
+        <span class="step-badge b1">01</span>
+        <div>
+          <h3 data-i18n="s1t">Eliges fecha y formato</h3>
+          <p data-i18n="s1p">Dos minutos para reservar online o por WhatsApp. ¡Confirmamos el hueco libre enseguida!</p>
+        </div>
+        <span class="step-art"><svg viewBox="0 0 74 74" fill="none"><rect x="8" y="16" width="38" height="34" rx="6" fill="#fff" stroke="#E8B4A0" stroke-width="2.5"/><rect x="8" y="16" width="38" height="10" rx="5" fill="#FF6B8A"/><circle cx="18" cy="34" r="2.5" fill="#FFC94D"/><circle cx="27" cy="34" r="2.5" fill="#5B8DEF"/><circle cx="36" cy="34" r="2.5" fill="#6BCB77"/><circle cx="18" cy="42" r="2.5" fill="#B983FF"/><circle cx="27" cy="42" r="2.5" fill="#FF6B8A"/><path d="M16 16v-6M38 16v-6" stroke="#F04E72" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="58" cy="22" rx="10" ry="12" fill="#FF9FB8"/><path d="M58 34 q-3 6 0 10" stroke="#F04E72" stroke-width="2" fill="none"/><path d="M60 6l1.5 3 3 1.5-3 1.5L60 15l-1.5-3-3-1.5 3-1.5Z" fill="#FFC94D"/></svg></span>
       </div>
-    </div>
-    <div class="step">
-      <span class="step-num">02</span>
-      <div>
-        <h3 data-i18n="s2t">Recibes todo montado</h3>
-        <p data-i18n="s2p">Llegamos al parque antes de la fiesta: mesa, decoración, globos y juegos, listos para celebrar.</p>
+      <div class="step-card">
+        <span class="step-badge b2">02</span>
+        <div>
+          <h3 data-i18n="s2t">Llegamos y creamos la magia</h3>
+          <p data-i18n="s2p">Traemos decoración, mobiliario, globos y juegos con antelación. Lo dejamos todo listo y decorado antes de que lleguen los invitados.</p>
+        </div>
+        <span class="step-art"><svg viewBox="0 0 74 74" fill="none"><rect x="18" y="38" width="38" height="6" rx="3" fill="#B9885E"/><path d="M24 44l-4 14M50 44l4 14M30 44l-1 14M44 44l1 14" stroke="#9E6B45" stroke-width="3" stroke-linecap="round"/><ellipse cx="28" cy="36" rx="6" ry="2.4" fill="#fff"/><ellipse cx="46" cy="36" rx="6" ry="2.4" fill="#fff"/><path d="M8 22 Q37 32 66 22" stroke="#E8B4A0" stroke-width="2" fill="none"/><path d="M16 24 l5 9 l5 -7 Z" fill="#FF6B8A"/><path d="M28 27 l5 9 l5 -6 Z" fill="#FFC94D"/><path d="M40 28 l5 9 l5 -6 Z" fill="#6BCB77"/><path d="M52 25 l5 9 l5 -7 Z" fill="#B983FF"/><ellipse cx="14" cy="48" rx="8" ry="10" fill="#7FD8BE"/><ellipse cx="64" cy="46" rx="8" ry="10" fill="#FF9FB8"/><ellipse cx="60" cy="30" rx="6" ry="7.4" fill="#FFC94D"/></svg></span>
       </div>
-    </div>
-    <div class="step">
-      <span class="step-num">03</span>
-      <div>
-        <h3 data-i18n="s3t">Nosotros recogemos</h3>
-        <p data-i18n="s3p">Cuando termina la fiesta desmontamos y nos llevamos todo. Tú no mueves un dedo.</p>
+      <div class="step-card">
+        <span class="step-badge b3">03</span>
+        <div>
+          <h3 data-i18n="s3t">Tú descansas, nosotros recogemos</h3>
+          <p data-i18n="s3p">Cuando termina la fiesta, lo recogemos todo con cuidado y nos lo llevamos. ¡De ti solo queremos sonrisas!</p>
+        </div>
+        <span class="step-art"><svg viewBox="0 0 74 74" fill="none"><rect x="16" y="34" width="42" height="28" rx="6" fill="#FFC94D"/><rect x="16" y="28" width="42" height="9" rx="4" fill="#FFB020"/><rect x="34" y="28" width="6" height="34" fill="#F04E72"/><path d="M37 28c-7-.6-11-4.5-9-8 1.6-2.8 6-.7 9 3.4 3-4.1 7.4-6.2 9-3.4 2 3.5-2 7.4-9 8Z" fill="#FF6B8A"/><path d="M10 14l1.6 3.4L15 19l-3.4 1.6L10 24l-1.6-3.4L5 19l3.4-1.6Z" fill="#B983FF"/><path d="M62 12l1.3 2.7 2.7 1.3-2.7 1.3L62 20l-1.3-2.7-2.7-1.3 2.7-1.3Z" fill="#6BCB77"/><circle cx="64" cy="54" r="3" fill="#FF9FB8"/><circle cx="9" cy="50" r="2.4" fill="#7FD8BE"/></svg></span>
       </div>
     </div>
   </div>
@@ -468,8 +505,10 @@
 
 <section class="packages" id="packs">
   <div class="section-head">
-    <h2 data-i18n-html="packs_h2">Packs <em>listos</em> para celebrar</h2>
-    <p data-i18n="packs_sub">Tres opciones pensadas para no tener que pensar en nada. ¿Quieres otra combinación? Crea tu fiesta a medida.</p>
+    <span class="head-decor left" aria-hidden="true"><svg viewBox="0 0 120 90" fill="none"><path d="M4 78 Q40 62 78 72" stroke="#E8B4A0" stroke-width="2.5" fill="none"/><path d="M14 73 l8 14 l8 -11 Z" fill="#FF6B8A"/><path d="M34 68 l8 14 l8 -10 Z" fill="#FFC94D"/><path d="M54 67 l8 14 l8 -9 Z" fill="#6BCB77"/><ellipse cx="86" cy="38" rx="14" ry="17" fill="#7FD8BE"/><path d="M86 55 q-4 9 0 15" stroke="#5FBFA5" stroke-width="2" fill="none"/><ellipse cx="106" cy="52" rx="12" ry="15" fill="#FF9F6B"/><path d="M106 67 q-4 8 0 13" stroke="#E08A56" stroke-width="2" fill="none"/><path d="M98 10l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#FFC94D"/></svg></span>
+    <span class="head-decor right" aria-hidden="true"><svg viewBox="0 0 120 90" fill="none"><path d="M8 26 Q58 52 112 30" stroke="#E8B4A0" stroke-width="2.5" fill="none"/><path d="M22 32 l7 13 l8 -10 Z" fill="#FF6B8A"/><path d="M42 39 l7 13 l8 -9 Z" fill="#6BCB77"/><path d="M62 41 l7 13 l8 -9 Z" fill="#FFC94D"/><path d="M82 38 l7 13 l8 -10 Z" fill="#B983FF"/><path d="M102 30 l7 13 l8 -10 Z" fill="#FF9F6B"/><path d="M14 62l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#FFC94D"/><path d="M104 58l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6Z" fill="#FF6B8A"/><path d="M30 58 q6 4 3 10" stroke="#B983FF" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+    <h2 data-i18n-html="packs_h2">Escenarios de fiesta <em>listos</em></h2>
+    <p data-i18n="packs_sub">Todo para una celebración brillante, risas de niños y recuerdos cálidos: tres formatos listos para que simplemente disfrutes junto a tu peque.</p>
   </div>
   <div class="pack-grid">
 
@@ -570,15 +609,16 @@
   const I18N = {
     es: {
       nav_home:"Inicio", nav_packs:"Packs", nav_builder:"Crea tu fiesta", nav_gallery:"Galería", nav_about:"Nosotros", nav_account:"Mi cuenta",
-      h1:'Tu fiesta, <span class="accent">lista</span><br>para celebrar',
-      sub:"Mesa, decoración, globos y juegos: lo montamos en el parque o jardín que elijas y lo recogemos al terminar. Tú solo tienes que disfrutar.",
-      cta_packs:"Ver packs", cta_builder:"Crear mi fiesta",
-      trust1:"Montaje y recogida incluidos", trust2:"Envío gratis en Barcelona", trust3:"Precio cerrado por escrito antes de pagar",
-      s1t:"Elige fecha y pack", s1p:"Reserva online en dos minutos o escríbenos por WhatsApp. Confirmamos disponibilidad al momento.",
-      s2t:"Recibes todo montado", s2p:"Llegamos al parque antes de la fiesta: mesa, decoración, globos y juegos, listos para celebrar.",
-      s3t:"Nosotros recogemos", s3p:"Cuando termina la fiesta desmontamos y nos llevamos todo. Tú no mueves un dedo.",
+      h1:'Tu fiesta ideal <span class="script">ya te espera</span> en el parque',
+      sub:"Mesa bonita, decoración, globos y juegos bajo el cielo abierto de Barcelona. Lo traemos, lo dejamos precioso y lo recogemos todo: solo tienes que venir y disfrutar del momento.",
+      cta_packs:"Elegir fiesta", cta_builder:"Crear mi fiesta",
+      trust1:"Lo organizamos todo de principio a fin: solo tienes que disfrutar", trust2:"Entrega gratis en cualquier parque de Barcelona", trust3:"Precio honesto sin extras, fijado por adelantado",
+      steps_h2:"Cómo funciona",
+      s1t:"Eliges fecha y formato", s1p:"Dos minutos para reservar online o por WhatsApp. ¡Confirmamos el hueco libre enseguida!",
+      s2t:"Llegamos y creamos la magia", s2p:"Traemos decoración, mobiliario, globos y juegos con antelación. Lo dejamos todo listo y decorado antes de que lleguen los invitados.",
+      s3t:"Tú descansas, nosotros recogemos", s3p:"Cuando termina la fiesta, lo recogemos todo con cuidado y nos lo llevamos. ¡De ti solo queremos sonrisas!",
       packs_h2:'Escenarios de fiesta <em>listos</em>',
-      packs_sub:"Todo para una celebración brillante, risas de niños y recuerdos cálidos: tres formatos listos para que simplemente disfrutes junto a tu peque.",
+      packs_sub:"Todo para risas de niños y fotos brillantes bajo el cielo abierto de Barcelona. 3 formatos listos: solo elige y disfruta.",
       pack1_name:"Mesa acogedora", pack2_name:"Fiesta brillante", pack3_name:"Fiesta de ensueño",
       basic_tag:"Lo esencial, bien puesto", std_tag:"La fiesta completa con decoración", prem_tag:"Con nombre propio y juegos",
       per_party:"/ fiesta", pack_note:"4 horas de fiesta", popular:"Más popular", book:"Reservar fecha", photos:"Ver fotos",
@@ -590,15 +630,16 @@
     },
     ca: {
       nav_home:"Inici", nav_packs:"Packs", nav_builder:"Crea la teva festa", nav_gallery:"Galeria", nav_about:"Nosaltres", nav_account:"El meu compte",
-      h1:'La teva festa, <span class="accent">llista</span><br>per celebrar',
-      sub:"Taula, decoració, globus i jocs: ho muntem al parc o jardí que triïs i ho recollim quan acaba. Tu només has de gaudir.",
-      cta_packs:"Veure packs", cta_builder:"Crear la meva festa",
-      trust1:"Muntatge i recollida inclosos", trust2:"Enviament gratis a Barcelona", trust3:"Preu tancat per escrit abans de pagar",
-      s1t:"Tria data i pack", s1p:"Reserva online en dos minuts o escriu-nos per WhatsApp. Confirmem disponibilitat al moment.",
-      s2t:"Rebs tot muntat", s2p:"Arribem al parc abans de la festa: taula, decoració, globus i jocs, a punt per celebrar.",
-      s3t:"Nosaltres recollim", s3p:"Quan acaba la festa desmuntem i ens ho enduem. Tu no mous un dit.",
+      h1:'La teva festa ideal <span class="script">ja t\'espera</span> al parc',
+      sub:"Taula bonica, decoració, globus i jocs sota el cel obert de Barcelona. Ho portem, ho deixem preciós i ho recollim tot: només has de venir i gaudir del moment.",
+      cta_packs:"Triar festa", cta_builder:"Crear la meva festa",
+      trust1:"Ho organitzem tot de principi a fi: només has de gaudir", trust2:"Entrega gratis a qualsevol parc de Barcelona", trust3:"Preu honest sense extres, fixat per avançat",
+      steps_h2:"Com funciona",
+      s1t:"Tries data i format", s1p:"Dos minuts per reservar online o per WhatsApp. Confirmem el forat lliure de seguida!",
+      s2t:"Arribem i creem la màgia", s2p:"Portem decoració, mobiliari, globus i jocs per avançat. Ho deixem tot a punt i decorat abans que arribin els convidats.",
+      s3t:"Tu descanses, nosaltres recollim", s3p:"Quan acaba la festa, ho recollim tot amb cura i ens ho emportem. De tu només volem somriures!",
       packs_h2:'Escenaris de festa <em>llests</em>',
-      packs_sub:"Tot per a una celebració brillant, rialles de nens i records càlids: tres formats llestos perquè simplement gaudeixis al costat del teu petit.",
+      packs_sub:"Tot per a rialles de nens i fotos brillants sota el cel obert de Barcelona. 3 formats llestos: només tria i gaudeix.",
       pack1_name:"Taula acollidora", pack2_name:"Festa brillant", pack3_name:"Festa de somni",
       basic_tag:"L'essencial, ben posat", std_tag:"La festa completa amb decoració", prem_tag:"Amb nom propi i jocs",
       per_party:"/ festa", pack_note:"4 hores de festa", popular:"Més popular", book:"Reservar data", photos:"Veure fotos",
@@ -610,15 +651,16 @@
     },
     en: {
       nav_home:"Home", nav_packs:"Packages", nav_builder:"Build your party", nav_gallery:"Gallery", nav_about:"About us", nav_account:"My account",
-      h1:'Your party, <span class="accent">ready</span><br>to celebrate',
-      sub:"Table, decor, balloons and games: we set everything up at the park or garden of your choice and pick it up when it's over. You just enjoy.",
-      cta_packs:"See packages", cta_builder:"Build my party",
-      trust1:"Set-up and pick-up included", trust2:"Free delivery in Barcelona", trust3:"Fixed quote in writing before you pay",
-      s1t:"Pick date & package", s1p:"Book online in two minutes or message us on WhatsApp. We confirm availability right away.",
-      s2t:"Everything arrives set up", s2p:"We arrive at the park before the party: table, decor, balloons and games, ready to celebrate.",
-      s3t:"We pick everything up", s3p:"When the party ends we take it all down and away. You don't lift a finger.",
+      h1:'Your perfect party <span class="script">is waiting</span> in the park',
+      sub:"A beautiful table, decor, balloons and games under Barcelona's open sky. We deliver, set up and take everything away — you just come and enjoy the moment.",
+      cta_packs:"Choose a party", cta_builder:"Build my party",
+      trust1:"We organise everything from start to finish — you just relax", trust2:"Free delivery to any park in Barcelona", trust3:"Honest price, no extras — fixed in advance",
+      steps_h2:"How it works",
+      s1t:"You pick the date and format", s1p:"Two minutes to book online or via WhatsApp. We confirm the free slot right away!",
+      s2t:"We arrive and create the magic", s2p:"We bring decor, furniture, balloons and games in advance. Everything is set and decorated before the guests arrive.",
+      s3t:"You relax — we clean up", s3p:"When the party ends, we carefully pack everything up and take it away. From you — only smiles!",
       packs_h2:'<em>Ready-made</em> party scenarios',
-      packs_sub:"Everything for a bright celebration, children's laughter and warm memories — three ready-made formats so you can simply relax beside your child.",
+      packs_sub:"Everything for happy children's laughter and bright photos under Barcelona's open sky. 3 ready-made formats — just choose and enjoy!",
       pack1_name:"Cozy Table", pack2_name:"Bright Party", pack3_name:"Dream Party",
       basic_tag:"The essentials, done right", std_tag:"The full party with decor", prem_tag:"With their name and games",
       per_party:"/ party", pack_note:"4 hours of party", popular:"Most popular", book:"Book a date", photos:"See photos",
@@ -630,15 +672,16 @@
     },
     ru: {
       nav_home:"Главная", nav_packs:"Пакеты", nav_builder:"Собери свой праздник", nav_gallery:"Галерея", nav_about:"О нас", nav_account:"Мой аккаунт",
-      h1:'Ваш праздник <span class="accent">готов</span><br>к торжеству',
-      sub:"Стол, декор, шары и игры: мы всё установим в выбранном вами парке или саду и заберём, когда праздник закончится. Вам останется только веселиться.",
-      cta_packs:"Смотреть пакеты", cta_builder:"Собрать свой праздник",
-      trust1:"Установка и сборка включены", trust2:"Бесплатная доставка по Барселоне", trust3:"Фиксированная цена письменно до оплаты",
-      s1t:"Выберите дату и пакет", s1p:"Бронируйте онлайн за две минуты или напишите нам в WhatsApp. Наличие подтверждаем сразу.",
-      s2t:"Всё привозим и собираем", s2p:"Приезжаем в парк до начала праздника: стол, декор, шары и игры — всё готово к торжеству.",
-      s3t:"Мы всё забираем", s3p:"Когда праздник заканчивается, мы всё разбираем и увозим. Вам не нужно шевелить пальцем.",
+      h1:'Ваш идеальный праздник <span class="script">уже ждёт</span> в парке',
+      sub:"Красивый стол, декор, шары и игры под открытым небом Барселоны. Мы привезём, оформим и уберём всё сами — вам остаётся только прийти и наслаждаться моментом.",
+      cta_packs:"Выбрать праздник", cta_builder:"Собрать свой праздник",
+      trust1:"Всё организуем от и до — вам остаётся только отдыхать", trust2:"Бесплатно доставим в любой парк Барселоны", trust3:"Честная цена без доплат — фиксируем заранее",
+      steps_h2:"Как всё устроено",
+      s1t:"Выбираете дату и формат", s1p:"Две минуты на бронь онлайн или в WhatsApp. Сразу подтвердим свободное время!",
+      s2t:"Приезжаем и создаём сказку", s2p:"Привозим декор, мебель, шары и игры заранее. Всё накроем и украсим до прихода гостей.",
+      s3t:"Вы отдыхаете — мы убираем", s3p:"Когда праздник закончится, аккуратно всё соберём и увезём. От вас — только улыбки!",
       packs_h2:'Готовые <em>сценарии</em> праздника',
-      packs_sub:"Всё для яркого торжества, детского смеха и тёплых воспоминаний — три готовых формата, чтобы вы могли просто отдыхать рядом с ребёнком.",
+      packs_sub:"Всё для весёлого детского смеха и ярких фото под открытым небом Барселоны. 3 готовых формата — просто выбирайте и наслаждайтесь!",
       pack1_name:"Уютный стол", pack2_name:"Яркий праздник", pack3_name:"Праздник мечты",
       basic_tag:"Самое необходимое, красиво оформленное", std_tag:"Полная вечеринка с декором", prem_tag:"С именем и играми",
       per_party:"/ праздник", pack_note:"4 часа веселья", popular:"Самый популярный", book:"Забронировать дату", photos:"Смотреть фото",
