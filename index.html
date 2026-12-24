@@ -202,6 +202,22 @@
   .pack .btn-secondary{background:transparent}
   .pack.featured .btn-secondary{color:var(--ink);border-color:rgba(46,42,38,.18)}
   .pack-btns{display:flex;flex-direction:column;gap:10px}
+  .compare-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:30px auto 0;background:#fff;color:var(--coral-deep);border:2px solid var(--coral);border-radius:999px;padding:13px 24px;font:800 .95rem 'Nunito';cursor:pointer}
+  .compare-toggle:hover{background:#FFF5F7}
+  .compare-panel{margin-top:24px;background:#fff;border:1px solid rgba(46,42,38,.07);border-radius:var(--radius);padding:28px;box-shadow:0 16px 36px rgba(46,42,38,.07)}
+  .compare-panel[hidden]{display:none}
+  .compare-tabs{display:none;gap:8px;margin-bottom:20px}
+  .compare-tab{flex:1;min-width:0;border:2px solid rgba(46,42,38,.1);border-radius:13px;background:#fff;padding:10px 7px;font:800 .8rem 'Nunito';color:var(--ink-soft);cursor:pointer;line-height:1.25}
+  .compare-tab.active{border-color:var(--coral);background:#FFF5F7;color:var(--coral-deep)}
+  .compare-table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .compare-table th,.compare-table td{padding:14px 12px;border-bottom:1px solid rgba(46,42,38,.08);text-align:center;font-size:.9rem;line-height:1.35}
+  .compare-table th:first-child,.compare-table td:first-child{text-align:left;width:31%;color:var(--ink-soft);font-weight:700}
+  .compare-table thead th{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--ink)}
+  .compare-table thead th:first-child{font-family:'Nunito',sans-serif;font-size:.8rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+  .compare-table tbody tr:last-child td{border-bottom:0}
+  .compare-table .cmp-price{font-weight:900;color:var(--coral-deep);font-size:1.05rem}
+  .cmp-check{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pink-soft);color:var(--coral-deep);font-weight:900}
+  .cmp-dash{color:rgba(46,42,38,.28)}
 
   /* ---------- constructor teaser ---------- */
   .builder-teaser{max-width:1200px;margin:24px auto 90px;padding:0 24px}
@@ -230,6 +246,14 @@
     .head-decor{width:52px;top:-24px}
     .head-decor.left{left:-6px}
     .head-decor.right{right:-6px}
+    .compare-panel{padding:18px 14px}
+    .compare-tabs{display:flex}
+    .compare-table th,.compare-table td{padding:13px 8px;font-size:.83rem}
+    .compare-table th:first-child,.compare-table td:first-child{width:58%}
+    .compare-table [data-pack]{display:none}
+    .compare-table[data-active="basic"] [data-pack="basic"],
+    .compare-table[data-active="std"] [data-pack="std"],
+    .compare-table[data-active="prem"] [data-pack="prem"]{display:table-cell}
   }
   @media (max-width:960px){
     .burger{display:grid}
@@ -574,6 +598,45 @@
     </div>
 
   </div>
+  <button class="compare-toggle" id="compareToggle" type="button" aria-expanded="false" aria-controls="comparePanel">
+    <span data-i18n="compare_open">Сравнить пакеты</span>
+    <span data-i18n="compare_close" hidden>Скрыть сравнение</span>
+  </button>
+  <div class="compare-panel" id="comparePanel" hidden>
+    <div class="compare-tabs" role="group" aria-label="Packs">
+      <button class="compare-tab active" type="button" data-compare="basic" data-i18n="pack1_name" aria-pressed="true">Mesa acogedora</button>
+      <button class="compare-tab" type="button" data-compare="std" data-i18n="pack2_name" aria-pressed="false">Fiesta brillante</button>
+      <button class="compare-tab" type="button" data-compare="prem" data-i18n="pack3_name" aria-pressed="false">Fiesta de ensueño</button>
+    </div>
+    <table class="compare-table" id="compareTable" data-active="basic">
+      <thead>
+        <tr>
+          <th data-i18n="cmp_features">Состав</th>
+          <th data-pack="basic" data-i18n="pack1_name">Mesa acogedora</th>
+          <th data-pack="std" data-i18n="pack2_name">Fiesta brillante</th>
+          <th data-pack="prem" data-i18n="pack3_name">Fiesta de ensueño</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-i18n="cmp_price">Цена</td>
+          <td data-pack="basic" class="cmp-price" data-pack-price="basic">149 €</td>
+          <td data-pack="std" class="cmp-price" data-pack-price="std">249 €</td>
+          <td data-pack="prem" class="cmp-price" data-pack-price="prem">399 €</td>
+        </tr>
+        <tr><td data-i18n="cmp_table">Стол и скатерть</td><td data-pack="basic"><span class="cmp-check">✓</span></td><td data-pack="std"><span class="cmp-check">✓</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_dish">Посуда и приборы</td><td data-pack="basic"><span class="cmp-check">✓</span></td><td data-pack="std"><span class="cmp-check">✓</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_duration">4 часа аренды</td><td data-pack="basic"><span class="cmp-check">✓</span></td><td data-pack="std"><span class="cmp-check">✓</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_service">Доставка, установка и вывоз</td><td data-pack="basic"><span class="cmp-check">✓</span></td><td data-pack="std"><span class="cmp-check">✓</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_digit">Шар-цифра</td><td data-pack="basic"><span class="cmp-dash">—</span></td><td data-pack="std"><span class="cmp-check">✓</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_balloons">10 гелиевых шаров</td><td data-pack="basic"><span class="cmp-dash">—</span></td><td data-pack="std"><span class="cmp-check">✓</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_arch">Праздничная арка</td><td data-pack="basic"><span class="cmp-dash">—</span></td><td data-pack="std"><span class="cmp-check">✓</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_name">Имя именинника</td><td data-pack="basic"><span class="cmp-dash">—</span></td><td data-pack="std"><span class="cmp-dash">—</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_gifts">Подарки гостям</td><td data-pack="basic"><span class="cmp-dash">—</span></td><td data-pack="std"><span class="cmp-dash">—</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+        <tr><td data-i18n="cmp_games">3 игры на выбор</td><td data-pack="basic"><span class="cmp-dash">—</span></td><td data-pack="std"><span class="cmp-dash">—</span></td><td data-pack="prem"><span class="cmp-check">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section class="builder-teaser" id="builder">
@@ -622,6 +685,7 @@
       pack1_name:"Mesa acogedora", pack2_name:"Fiesta brillante", pack3_name:"Fiesta de ensueño",
       basic_tag:"Lo esencial, bien puesto", std_tag:"La fiesta completa con decoración", prem_tag:"Con nombre propio y juegos",
       per_party:"/ fiesta", pack_note:"4 horas de fiesta", popular:"Más popular", book:"Reservar fecha", photos:"Ver fotos",
+      compare_open:"Comparar packs", compare_close:"Ocultar comparación", cmp_features:"Contenido", cmp_price:"Precio", cmp_table:"Mesa y mantel", cmp_dish:"Vajilla y cubertería", cmp_duration:"4 horas de alquiler", cmp_service:"Entrega, montaje y recogida", cmp_digit:"Globo de número", cmp_balloons:"10 globos de helio", cmp_arch:"Arco de fiesta", cmp_name:"Nombre del cumpleañero", cmp_gifts:"Regalos para los invitados", cmp_games:"3 juegos a elegir",
       basic1:"Mesa bonita y mantel de fiesta", basic2:"Vajilla y cubertería con estilo para cada invitado", basic3:"4 horas de diversión", basic4:"Lo traemos, lo dejamos precioso y nos lo llevamos: tú solo disfruta",
       std1:"Globo de número grande con helio (¡te lo regalamos!)", std2:"Ramo de 10 globos de helio (¡se quedan contigo!)", std3:"Arco de fiesta «¡Feliz cumpleaños!» sobre la mesa",
       prem1:"El nombre del cumpleañero en el arco: al final de la fiesta el nombre se regala junto con los globos", prem2:"Regalos personalizados de parte del cumpleañero", prem3:"Juegos en la fiesta: elige 3 de nuestro catálogo",
@@ -643,6 +707,7 @@
       pack1_name:"Taula acollidora", pack2_name:"Festa brillant", pack3_name:"Festa de somni",
       basic_tag:"L'essencial, ben posat", std_tag:"La festa completa amb decoració", prem_tag:"Amb nom propi i jocs",
       per_party:"/ festa", pack_note:"4 hores de festa", popular:"Més popular", book:"Reservar data", photos:"Veure fotos",
+      compare_open:"Comparar packs", compare_close:"Amagar comparació", cmp_features:"Contingut", cmp_price:"Preu", cmp_table:"Taula i estovalles", cmp_dish:"Vaixella i coberts", cmp_duration:"4 hores de lloguer", cmp_service:"Entrega, muntatge i recollida", cmp_digit:"Globus de número", cmp_balloons:"10 globus d'heli", cmp_arch:"Arc de festa", cmp_name:"Nom de l'aniversari", cmp_gifts:"Regals per als convidats", cmp_games:"3 jocs a triar",
       basic1:"Taula bonica i estovalles de festa", basic2:"Vaixella i coberts amb estil per a cada convidat", basic3:"4 hores de diversió", basic4:"Ho portem, ho deixem preciós i ens ho emportem: tu només gaudeix",
       std1:"Globus de número gran amb heli (te'l regalem!)", std2:"Ram de 10 globus d'heli (es queden amb tu!)", std3:"Arc de festa «Per molts anys!» sobre la taula",
       prem1:"El nom de l'aniversari a l'arc: al final de la festa el nom es regala juntament amb els globus", prem2:"Regals personalitzats de part de l'aniversari", prem3:"Jocs a la festa: tria'n 3 del nostre catàleg",
@@ -664,6 +729,7 @@
       pack1_name:"Cozy Table", pack2_name:"Bright Party", pack3_name:"Dream Party",
       basic_tag:"The essentials, done right", std_tag:"The full party with decor", prem_tag:"With their name and games",
       per_party:"/ party", pack_note:"4 hours of party", popular:"Most popular", book:"Book a date", photos:"See photos",
+      compare_open:"Compare packages", compare_close:"Hide comparison", cmp_features:"Included", cmp_price:"Price", cmp_table:"Table and tablecloth", cmp_dish:"Tableware and cutlery", cmp_duration:"4 hours of rental", cmp_service:"Delivery, set-up and pick-up", cmp_digit:"Number balloon", cmp_balloons:"10 helium balloons", cmp_arch:"Party arch", cmp_name:"Birthday kid's name", cmp_gifts:"Gifts for guests", cmp_games:"3 games of your choice",
       basic1:"Beautiful table and festive tablecloth", basic2:"Stylish tableware and cutlery for every guest", basic3:"4 hours of fun", basic4:"We deliver, set it up beautifully and take it all away — you just relax",
       std1:"Big helium number balloon (yours to keep!)", std2:"Bunch of 10 helium balloons (yours to keep!)", std3:"Festive «Happy Birthday!» arch over the table",
       prem1:"The birthday kid's name on the arch — at the end of the party the name sign is gifted along with the balloons", prem2:"Personalised gifts from the birthday kid", prem3:"Games at the party — pick any 3 from our catalog",
@@ -685,6 +751,7 @@
       pack1_name:"Уютный стол", pack2_name:"Яркий праздник", pack3_name:"Праздник мечты",
       basic_tag:"Самое необходимое, красиво оформленное", std_tag:"Полная вечеринка с декором", prem_tag:"С именем и играми",
       per_party:"/ праздник", pack_note:"4 часа веселья", popular:"Самый популярный", book:"Забронировать дату", photos:"Смотреть фото",
+      compare_open:"Сравнить пакеты", compare_close:"Скрыть сравнение", cmp_features:"Состав", cmp_price:"Цена", cmp_table:"Стол и скатерть", cmp_dish:"Посуда и приборы", cmp_duration:"4 часа аренды", cmp_service:"Доставка, установка и вывоз", cmp_digit:"Шар-цифра", cmp_balloons:"10 гелиевых шаров", cmp_arch:"Праздничная арка", cmp_name:"Имя именинника", cmp_gifts:"Подарки гостям", cmp_games:"3 игры на выбор",
       basic1:"Красивый стол и праздничная скатерть", basic2:"Стильная посуда и приборы для каждого гостя", basic3:"4 часа веселья", basic4:"Привезём, красиво расставим и заберём сами — вы только отдыхаете",
       std1:"Большой шар-цифра с гелием (остаётся вам на память!)", std2:"Связка из 10 гелиевых шаров (остаются вам на память!)", std3:"Праздничная арка «С днём рождения!» над столом",
       prem1:"Надпись с днём рождения и именем именинника на арке (в конце вечера имя дарим вам вместе с шарами)", prem2:"Индивидуальные подарки от именинника", prem3:"Игры на празднике — выберите 3 игры из нашего каталога",
@@ -735,13 +802,36 @@
     if (!mainNav.contains(e.target)) mainNav.classList.remove('open');
   });
 
+  // comparador de packs
+  const compareToggle = document.getElementById('compareToggle');
+  const comparePanel = document.getElementById('comparePanel');
+  const compareTable = document.getElementById('compareTable');
+  compareToggle.addEventListener('click', () => {
+    const open = comparePanel.hidden;
+    comparePanel.hidden = !open;
+    compareToggle.setAttribute('aria-expanded', String(open));
+    compareToggle.querySelectorAll('span').forEach((span, i) => { span.hidden = open ? i === 0 : i === 1; });
+  });
+  document.querySelectorAll('.compare-tab').forEach(btn => btn.addEventListener('click', () => {
+    compareTable.dataset.active = btn.dataset.compare;
+    document.querySelectorAll('.compare-tab').forEach(tab => {
+      const active = tab === btn;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
+  }));
+
   // precios de los packs desde el panel admin (fl_prices)
   try {
     const fp = JSON.parse(localStorage.getItem('fl_prices'));
     if (fp) {
       const a = document.querySelectorAll('.pack-price .amount');
-      const set = (i, v) => { if (typeof v === 'number' && a[i]) a[i].innerHTML = v + '&nbsp;€'; };
-      set(0, fp.basic); set(1, fp.std); set(2, fp.prem);
+      const set = (i, v, key) => {
+        if (typeof v !== 'number') return;
+        if (a[i]) a[i].innerHTML = v + '&nbsp;€';
+        document.querySelectorAll(`[data-pack-price="${key}"]`).forEach(el => { el.textContent = v + ' €'; });
+      };
+      set(0, fp.basic, 'basic'); set(1, fp.std, 'std'); set(2, fp.prem, 'prem');
     }
   } catch (e) {}
 </script>

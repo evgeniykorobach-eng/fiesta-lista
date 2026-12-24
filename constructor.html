@@ -73,6 +73,9 @@
 
   .calc-note{margin-top:14px;background:var(--cream);border-radius:14px;padding:14px 16px;font-size:.9rem;color:var(--ink-soft);line-height:1.6}
   .calc-note b{color:var(--ink)}
+  .weather-note{margin-top:18px;padding:16px 18px;border:1px solid #D7E8F7;border-radius:16px;background:#F1F8FF;line-height:1.55}
+  .weather-note strong{display:block;font-size:.92rem;margin-bottom:4px}
+  .weather-note p{font-size:.84rem;color:var(--ink-soft)}
 
   .check-row{display:flex;align-items:center;gap:12px;margin-top:16px;cursor:pointer;user-select:none}
   .check-row input{display:none}
@@ -111,6 +114,15 @@
   .btn-reserve{display:block;text-align:center;background:var(--coral);color:#fff;font-weight:800;font-size:1.05rem;padding:17px;border-radius:999px;text-decoration:none;margin-top:18px;box-shadow:0 10px 24px rgba(255,107,138,.4);transition:transform .15s;border:0;width:100%;cursor:pointer}
   .btn-reserve:hover{transform:translateY(-2px)}
   .sum-note{font-size:.76rem;color:rgba(255,247,238,.5);text-align:center;margin-top:12px;line-height:1.5}
+  .quote-card h2{font-size:1.3rem;margin-bottom:8px}
+  .quote-card>p{font-size:.9rem;color:var(--ink-soft);line-height:1.55;margin-bottom:18px}
+  .quote-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .quote-btn{min-height:48px;padding:11px 12px;border:2px solid rgba(46,42,38,.12);border-radius:14px;background:#fff;color:var(--ink);font:800 .85rem 'Nunito';cursor:pointer;line-height:1.3}
+  .quote-btn:hover{border-color:var(--coral);color:var(--coral-deep)}
+  .quote-btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+  .quote-btn.primary:hover{background:var(--coral-deep)}
+  .quote-status{min-height:20px;margin-top:12px;text-align:center;font-size:.82rem;font-weight:800;color:#3E9B4F}
+  .print-quote{display:none}
 
   .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);color:#fff;display:none;align-items:center;gap:14px;padding:14px 18px;box-shadow:0 -8px 30px rgba(46,42,38,.25)}
   .mobile-bar .mb-total{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:900}
@@ -126,6 +138,18 @@
     .header-in{flex-wrap:wrap;gap:8px 14px;padding:12px 16px}
     .head-right{flex-wrap:wrap;justify-content:flex-end;gap:8px 12px}
     .head-right .back-link{font-size:.85rem}
+  }
+  @media print{
+    @page{margin:16mm}
+    body{background:#fff;padding:0;color:#2E2A26}
+    body>*:not(.print-quote){display:none!important}
+    .print-quote{display:block!important;font-family:'Nunito',sans-serif}
+    .print-quote h1{font-size:1.8rem;margin-bottom:4px}
+    .print-quote h2{font-family:'Nunito',sans-serif;font-size:1.15rem;margin:18px 0 12px}
+    .print-quote .pq-meta{color:#6E655C;line-height:1.6;margin-bottom:20px}
+    .print-quote .pq-line{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid #E8E2DB;font-size:.9rem}
+    .print-quote .pq-total{font-size:1.15rem;font-weight:900;border-top:2px solid #2E2A26;border-bottom:0;margin-top:8px;padding-top:14px}
+    .print-quote .pq-note{margin-top:20px;font-size:.8rem;color:#6E655C;line-height:1.5}
   }
 </style>
 <meta name="theme-color" content="#FF6B8A">
@@ -181,6 +205,10 @@
       <div class="row">
         <span class="row-label" data-i18n="timeL">Hora de inicio</span>
         <select class="text-input" style="max-width:220px" id="timeSelect" onchange="state.time=this.value;render()"></select>
+      </div>
+      <div class="weather-note">
+        <strong data-i18n="weatherT">¿Y si llueve?</strong>
+        <p data-i18n="weatherP">Escríbenos por WhatsApp hasta 72 h antes: te ayudaremos a cambiar la fecha o cancelar según nuestras condiciones flexibles. Si el tiempo empeora después, contacta con nosotros y buscaremos juntos una solución segura para la fiesta al aire libre.</p>
       </div>
     </section>
 
@@ -349,6 +377,18 @@
       </div>
       <div class="games-grid" id="gamesGrid"></div>
     </section>
+
+    <section class="step quote-card" id="quoteTools">
+      <h2 data-i18n="quoteT">Guarda o comparte tu cálculo</h2>
+      <p data-i18n="quoteP">Podrás volver a este mismo montaje más tarde o enviárselo a otra persona sin tener que configurarlo de nuevo.</p>
+      <div class="quote-actions">
+        <button class="quote-btn primary" type="button" onclick="saveDraft()" data-i18n="saveDraft">Guardar en este dispositivo</button>
+        <button class="quote-btn" type="button" onclick="copyQuoteLink()" data-i18n="copyLink">Copiar enlace</button>
+        <button class="quote-btn" type="button" onclick="shareQuote()" data-i18n="shareQuote">Enviar por WhatsApp</button>
+        <button class="quote-btn" type="button" onclick="printQuote()" data-i18n="printQuote">PDF / imprimir</button>
+      </div>
+      <div class="quote-status" id="quoteStatus" role="status" aria-live="polite"></div>
+    </section>
   </main>
 
   <!-- SUMMARY -->
@@ -377,6 +417,8 @@
   </div>
   <button class="btn-reserve" onclick="reserve()" data-i18n="reserveShort">Reservar</button>
 </div>
+
+<section class="print-quote" id="printQuote" aria-hidden="true"></section>
 
 <script src="track.js"></script>
 <script src="confetti.js"></script>
@@ -408,7 +450,7 @@
   for(let h=9;h<=18;h++){ TIME_SLOTS.push(String(h).padStart(2,'0')+':00'); if(h<18) TIME_SLOTS.push(String(h).padStart(2,'0')+':30'); }
 
   // ===== i18n (ES / RU) =====
-  let LANG = localStorage.getItem('fl_lang')||'es';
+  let LANG = ['es','ru'].includes(localStorage.getItem('fl_lang')) ? localStorage.getItem('fl_lang') : 'es';
   const TXT = {
     es: {
       back:'← Volver al inicio',
@@ -421,6 +463,7 @@
       s5t:'Decoración', s5h:'Globos con helio, arco y el nombre del cumpleañero',
       s6t:'Juegos', s6h:'10 € por juego · elige los que quieras',
       dateL:'Día de la fiesta', timeL:'Hora de inicio', timePh:'Elige la hora…',
+      weatherT:'¿Y si llueve?', weatherP:'Escríbenos por WhatsApp hasta 72 h antes: te ayudaremos a cambiar la fecha o cancelar según nuestras condiciones flexibles. Si el tiempo empeora después, contacta con nosotros y buscaremos juntos una solución segura para la fiesta al aire libre.',
       spotL:'Punto exacto en el parque o la zona', spotPh:'Ej.: Parc de la Ciutadella, junto al columpio grande',
       addrL:'Dirección', addrPh:'Calle, número, ciudad o distrito', zoneL:'Zona de entrega',
       clothL:'Mantel',
@@ -438,6 +481,9 @@
       sumNote:'El resto se paga el día de la entrega. Cancelación flexible hasta 72 h antes.',
       emptySum:'Aún no has elegido nada…', included:'Incluido', gratis:'Gratis', hour:'h',
       perParty:'/ fiesta', reserveToday:'reserva hoy',
+      quoteT:'Guarda o comparte tu cálculo', quoteP:'Podrás volver a este mismo montaje más tarde o enviárselo a otra persona sin tener que configurarlo de nuevo.',
+      saveDraft:'Guardar en este dispositivo', copyLink:'Copiar enlace', shareQuote:'Enviar por WhatsApp', printQuote:'PDF / imprimir',
+      savedMsg:'Cálculo guardado en este dispositivo', copiedMsg:'Enlace copiado', copyErr:'No se pudo copiar el enlace', saveErr:'No se pudo guardar el cálculo', quoteDoc:'Presupuesto de la fiesta',
       alertMsg:'Elige la fecha, la hora y al menos la mesa para poder reservar 🙂',
       dish:'Vajilla completa', tartaL:'Soporte para la tarta', bigL:'Platos grandes',
       snackL:'Platos de aperitivo', numballL:'Globo número', b30L:'Globos 30 cm',
@@ -454,6 +500,7 @@
       s5t:'Украшения', s5h:'Шары с гелием, арка и имя именинника',
       s6t:'Игры', s6h:'10 € за игру · выбирай сколько угодно',
       dateL:'День праздника', timeL:'Время начала', timePh:'Выбери время…',
+      weatherT:'А если будет дождь?', weatherP:'Напиши нам в WhatsApp не позднее чем за 72 часа: поможем перенести дату или отменить бронь по действующим условиям гибкой отмены. Если погода испортится позже, свяжись с нами — вместе найдём безопасное решение для праздника на улице.',
       spotL:'Точное место в парке или зоне', spotPh:'Например: Parc de la Ciutadella, у большой детской площадки',
       addrL:'Адрес', addrPh:'Улица, номер, город или район', zoneL:'Зона доставки',
       clothL:'Скатерть',
@@ -471,6 +518,9 @@
       sumNote:'Остаток оплачивается в день доставки. Гибкая отмена за 72 часа.',
       emptySum:'Пока ничего не выбрано…', included:'Включено', gratis:'Бесплатно', hour:'ч',
       perParty:'/ праздник', reserveToday:'бронь сегодня',
+      quoteT:'Сохрани или отправь расчёт', quoteP:'Позже можно вернуться к этому варианту или отправить его другому человеку — собирать праздник заново не придётся.',
+      saveDraft:'Сохранить на этом устройстве', copyLink:'Скопировать ссылку', shareQuote:'Отправить в WhatsApp', printQuote:'PDF / печать',
+      savedMsg:'Расчёт сохранён на этом устройстве', copiedMsg:'Ссылка скопирована', copyErr:'Не удалось скопировать ссылку', saveErr:'Не удалось сохранить расчёт', quoteDoc:'Расчёт праздника',
       alertMsg:'Выбери дату, время и хотя бы стол, чтобы забронировать 🙂',
       dish:'Посуда для гостей', tartaL:'Подставка для торта', bigL:'Большие тарелки',
       snackL:'Тарелки для закусок', numballL:'Шар-цифра', b30L:'Шары 30 см',
@@ -589,6 +639,151 @@
   window.selectZone  = k=>{ state.zone=k; render(); };
   window.selectDuration = v=>{ state.duration=v; render(); };
 
+  // ---------- guardar y compartir el presupuesto ----------
+  function restoreState(raw){
+    if(!raw || typeof raw!=='object') return;
+    Object.keys(state).forEach(key=>{
+      const value=raw[key], current=state[key];
+      if(value===undefined || value===null) return;
+      if(typeof current==='string' && typeof value==='string') state[key]=value.slice(0,240);
+      else if(typeof current==='number' && Number.isFinite(value)) state[key]=Math.floor(value);
+      else if(typeof current==='boolean' && typeof value==='boolean') state[key]=value;
+    });
+    if(raw.digits && typeof raw.digits==='object' && !Array.isArray(raw.digits)){
+      state.digits={};
+      Object.keys(raw.digits).forEach(d=>{ if(/^[0-9]$/.test(d) && raw.digits[d]===true) state.digits[d]=true; });
+    }
+    if(raw.games && typeof raw.games==='object' && !Array.isArray(raw.games)){
+      state.games={};
+      PRICES.games.forEach(g=>{
+        const q=Number(raw.games[g.id]);
+        if(Number.isFinite(q) && q>0) state.games[g.id]=Math.min(9,Math.floor(q));
+      });
+    }
+    Object.keys(LIMITS).forEach(key=>{
+      state[key]=Math.max(key==='tables'?1:0,Math.min(LIMITS[key],Number.isFinite(state[key])?state[key]:0));
+    });
+    if(!PRICES.tables[state.tableModel]) state.tableModel='fiesta';
+    if(!PRICES.cloth[state.cloth]) state.cloth='blanca';
+    if(!PRICES.zones[state.zone]) state.zone='bcn';
+    if(!['4','6','8'].includes(String(state.duration))) state.duration='4';
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(state.date)) state.date='';
+    if(!TIME_SLOTS.includes(state.time)) state.time='';
+    state.archName=state.arch && state.archName;
+    document.getElementById('dateInput').value=state.date;
+    document.getElementById('spotInput').value=state.spot;
+    document.getElementById('addressInput').value=state.address;
+    document.getElementById('arch').checked=state.arch;
+    document.getElementById('archName').checked=state.archName;
+    document.getElementById('nameInput').value=state.archNameText;
+  }
+
+  function loadDraft(){
+    let raw=null;
+    const encoded=new URLSearchParams(location.search).get('config');
+    if(encoded){
+      try{
+        const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+        raw=JSON.parse(new TextDecoder().decode(bytes));
+      }catch(e){}
+    }
+    if(!raw){
+      try{
+        const saved=JSON.parse(localStorage.getItem('fl_draft')||'null');
+        if(saved && saved.state) raw=saved.state;
+      }catch(e){}
+    }
+    restoreState(raw);
+  }
+
+  function encodeState(){
+    const bytes=new TextEncoder().encode(JSON.stringify(state));
+    let binary='';
+    bytes.forEach(b=>{ binary+=String.fromCharCode(b); });
+    return btoa(binary);
+  }
+
+  function makeQuoteLink(){
+    const url=new URL(location.href);
+    url.search='';
+    url.hash='';
+    url.searchParams.set('config',encodeState());
+    return url.toString();
+  }
+
+  let quoteStatusTimer;
+  function quoteFeedback(text){
+    const el=document.getElementById('quoteStatus');
+    el.textContent=text;
+    clearTimeout(quoteStatusTimer);
+    quoteStatusTimer=setTimeout(()=>{ el.textContent=''; },4000);
+  }
+
+  window.saveDraft=()=>{
+    try{
+      localStorage.setItem('fl_draft',JSON.stringify({savedAt:new Date().toISOString(),state}));
+      quoteFeedback(T('savedMsg'));
+    }catch(e){ quoteFeedback(T('saveErr')); }
+  };
+
+  window.copyQuoteLink=async()=>{
+    const link=makeQuoteLink();
+    const input=document.createElement('textarea');
+    input.value=link;
+    input.style.position='fixed';
+    input.style.opacity='0';
+    document.body.appendChild(input);
+    input.select();
+    let copied=false;
+    try{ copied=document.execCommand('copy'); }catch(e){}
+    input.remove();
+    if(!copied && navigator.clipboard){
+      try{
+        await navigator.clipboard.writeText(link);
+        copied=true;
+      }catch(e){}
+    }
+    quoteFeedback(copied?T('copiedMsg'):T('copyErr'));
+  };
+
+  function quoteText(){
+    const {L,subtotal,delivery,total,deposit}=calc();
+    const when=state.date||state.time ? `${T('dateL')}: ${state.date||'—'} · ${state.time||'—'}` : '';
+    const place=[state.spot,state.address].filter(Boolean).join(' · ');
+    const header=[LANG==='ru'?'FiestaLista — расчёт праздника':'FiestaLista — presupuesto de la fiesta',when,place?`${T('s2t')}: ${place}`:''].filter(Boolean).join('\n');
+    const items=L.map(x=>`• ${x.qty?`${x.qty}× `:''}${x.label} — ${eur(x.price)}`).join('\n');
+    const totals=[
+      `${T('subtotal')}: ${eur(subtotal)}`,
+      `${T('deliv')}: ${delivery===0?T('gratis'):eur(delivery)}`,
+      `Total: ${eur(total)}`,
+      `${T('dep').replace('{pct}',Math.round(PRICES.depositPct*100))}: ${eur(deposit)}`
+    ].join('\n');
+    return `${header}\n\n${items}\n\n${totals}\n\n${makeQuoteLink()}`;
+  }
+
+  window.shareQuote=()=>{
+    const popup=window.open(`https://wa.me/?text=${encodeURIComponent(quoteText())}`,'_blank');
+    if(popup) popup.opener=null;
+  };
+
+  const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  window.printQuote=()=>{
+    const {L,subtotal,delivery,total,deposit}=calc();
+    const when=state.date||state.time ? `${T('dateL')}: ${escapeHtml(state.date||'—')} · ${escapeHtml(state.time||'—')}` : '';
+    const place=[state.spot,state.address].filter(Boolean).map(escapeHtml).join(' · ');
+    document.getElementById('printQuote').innerHTML=`
+      <h1>FiestaLista</h1>
+      <div>${escapeHtml(T('quoteDoc'))}</div>
+      <div class="pq-meta">${when}${place?`<br>${escapeHtml(T('s2t'))}: ${place}`:''}</div>
+      ${L.map(x=>`<div class="pq-line"><span>${x.qty?`${x.qty}× `:''}${escapeHtml(x.label)}</span><strong>${eur(x.price)}</strong></div>`).join('')}
+      <div class="pq-line"><span>${escapeHtml(T('subtotal'))}</span><strong>${eur(subtotal)}</strong></div>
+      <div class="pq-line"><span>${escapeHtml(T('deliv'))}</span><strong>${delivery===0?escapeHtml(T('gratis')):eur(delivery)}</strong></div>
+      <div class="pq-line pq-total"><span>Total</span><span>${eur(total)}</span></div>
+      <div class="pq-line"><span>${escapeHtml(T('dep').replace('{pct}',Math.round(PRICES.depositPct*100)))}</span><strong>${eur(deposit)}</strong></div>
+      <p class="pq-note">${escapeHtml(T('sumNote'))}</p>`;
+    window.print();
+  };
+
   // ---------- calculations ----------
   function calc(){
     const L=[];
@@ -682,6 +877,8 @@
     render();
   }
   document.querySelectorAll('.lang-switch button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+
+  loadDraft();
 
   // fecha mínima = hoy
   document.getElementById('dateInput').min = new Date().toISOString().slice(0,10);

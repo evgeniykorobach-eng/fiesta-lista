@@ -93,6 +93,9 @@
   .btn-confirm:hover{transform:translateY(-2px)}
   .btn-confirm:disabled{opacity:.4;cursor:default;transform:none}
   .fine{margin-top:14px;font-size:.78rem;color:var(--ink-soft);text-align:center;line-height:1.6}
+  .weather-note{margin-top:18px;padding:16px 18px;border:1px solid #D7E8F7;border-radius:16px;background:#F1F8FF;line-height:1.55;text-align:left}
+  .weather-note strong{display:block;font-size:.92rem;margin-bottom:4px}
+  .weather-note p{font-size:.84rem;color:var(--ink-soft)}
 
   /* success */
   .success{display:none;text-align:center;padding:20px 0 40px}
@@ -232,6 +235,10 @@
     </div>
   </section>
 
+  <div class="weather-note">
+    <strong data-i18n="weatherT">¿Y si llueve?</strong>
+    <p data-i18n="weatherP">Escríbenos por WhatsApp hasta 72 h antes: te ayudaremos a cambiar la fecha o cancelar según nuestras condiciones flexibles. Si el tiempo empeora después, contacta con nosotros y buscaremos juntos una solución segura para la fiesta al aire libre.</p>
+  </div>
   <button class="btn-confirm" id="btnConfirm" disabled onclick="confirm()" data-i18n="confirmBtn">Confirmar reserva</button>
   <p class="fine" data-i18n="fine">Seña del 50% para bloquear la fecha · el resto se paga el día de la entrega.<br>Sin sorpresas: el precio está cerrado y confirmado por escrito antes de pagar.</p>
 </div>
@@ -262,7 +269,7 @@
 <script src="confetti.js"></script>
 <script>
   // ===== i18n =====
-  let LANG = localStorage.getItem('fl_lang')||'es';
+  let LANG = ['es','ru'].includes(localStorage.getItem('fl_lang')) ? localStorage.getItem('fl_lang') : 'es';
   const TXT = {
     es: {
       miCuenta:'Mi cuenta', modif:'← Modificar mi fiesta',
@@ -278,6 +285,7 @@
       fPhone:'Teléfono (WhatsApp)', fPhoneE:'Necesitamos un teléfono válido',
       fEmail:'Email', fEmailE:'Revisa el email',
       confirmBtn:'Confirmar reserva',
+      weatherT:'¿Y si llueve?', weatherP:'Escríbenos por WhatsApp hasta 72 h antes: te ayudaremos a cambiar la fecha o cancelar según nuestras condiciones flexibles. Si el tiempo empeora después, contacta con nosotros y buscaremos juntos una solución segura para la fiesta al aire libre.',
       fine:'Seña del 50% para bloquear la fecha · el resto se paga el día de la entrega.<br>Sin sorpresas: el precio está cerrado y confirmado por escrito antes de pagar.',
       okT:'¡Reserva recibida!',
       waBtn:'Escribir por WhatsApp', cuentaLink:'Ir a mi cuenta →',
@@ -300,6 +308,7 @@
       fPhone:'Телефон (WhatsApp)', fPhoneE:'Нужен корректный телефон',
       fEmail:'Эл. почта', fEmailE:'Проверь адрес почты',
       confirmBtn:'Подтвердить бронь',
+      weatherT:'А если будет дождь?', weatherP:'Напиши нам в WhatsApp не позднее чем за 72 часа: поможем перенести дату или отменить бронь по действующим условиям гибкой отмены. Если погода испортится позже, свяжись с нами — вместе найдём безопасное решение для праздника на улице.',
       fine:'Предоплата 50% бронирует дату · остаток — в день доставки.<br>Без сюрпризов: цена фиксируется письменно до оплаты.',
       okT:'Бронь получена!',
       waBtn:'Написать в WhatsApp', cuentaLink:'В мой аккаунт →',
